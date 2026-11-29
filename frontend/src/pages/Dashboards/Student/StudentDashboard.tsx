@@ -28,13 +28,16 @@ import type {
 } from "./types";
 
 import type { FaultRequest } from "../../../types/maintenance";
-import { getAuthSession } from "../../../services/authSession";
+import {
+  getAuthSession,
+  getDefaultOrganization,
+} from "../../../services/authSession";
+import * as maintenanceService from "../../../services/maintenanceService";
 
 // تاریخ اطلاعیه
 function getAnnouncementDate(
   announcement: (typeof mockAnnouncements)[number]
 ) {
-  // ممکن است تاریخ در داده‌های فعلی Mock هنوز تعریف نشده باشد.
   const item = announcement as typeof announcement & {
     created_at?: string;
   };
@@ -46,6 +49,49 @@ function getAnnouncementDate(
   if (Number.isNaN(date.getTime())) return null;
 
   return date.toLocaleDateString("fa-IR");
+}
+
+// فراخوانی واقعی لغو درخواست خرابی به بک‌اند
+async function cancelMaintenanceRequestOnBackend(
+  fault: FaultRequest,
+  organizationId?: string | number
+): Promise<void> {
+  const serviceObj = maintenanceService as unknown as {
+    cancelMaintenanceRequest?: (
+      id: string | number,
+      orgId?: string | number
+    ) => Promise<unknown>;
+    deleteMaintenanceRequest?: (
+      id: string | number,
+      orgId?: string | number
+    ) => Promise<unknown>;
+    updateMaintenanceRequestStatus?: (
+      id: string | number,
+      status: string,
+      orgId?: string | number
+    ) => Promise<unknown>;
+  };
+
+  if (typeof serviceObj.cancelMaintenanceRequest === "function") {
+    await serviceObj.cancelMaintenanceRequest(fault.id, organizationId);
+    return;
+  }
+
+  if (typeof serviceObj.deleteMaintenanceRequest === "function") {
+    await serviceObj.deleteMaintenanceRequest(fault.id, organizationId);
+    return;
+  }
+
+  if (typeof serviceObj.updateMaintenanceRequestStatus === "function") {
+    await serviceObj.updateMaintenanceRequestStatus(
+      fault.id,
+      "cancelled",
+      organizationId
+    );
+    return;
+  }
+
+  throw new Error("امکان لغو درخواست در سرویس خرابی تعریف نشده است.");
 }
 
 // وضعیت رزرو
@@ -64,11 +110,17 @@ function BookingStatusLabel({
 // کارت رزرو
 function BookingCard({
   booking,
+  onRequestCancel,
+  isCancelling,
 }: {
   booking: ServiceBooking;
+  onRequestCancel: (booking: ServiceBooking) => void;
+  isCancelling: boolean;
 }) {
   const isWashingMachine =
     booking.service_type === "washing_machine";
+
+  const canCancel = booking.status !== "cancelled";
 
   return (
     <div className="booking-card">
@@ -83,11 +135,21 @@ function BookingCard({
       <div className="booking-info">
         <h3>{booking.service_title}</h3>
         <p>{booking.date_display}</p>
+        <p>{booking.time_slot}</p>
       </div>
 
       <div className="booking-time">
         <BookingStatusLabel booking={booking} />
-        <p>{booking.time_slot}</p>
+        {canCancel && (
+          <button
+            type="button"
+            className="item-cancel-button"
+            disabled={isCancelling}
+            onClick={() => onRequestCancel(booking)}
+          >
+            {isCancelling ? "در حال لغو..." : "لغو"}
+          </button>
+        )}
       </div>
     </div>
   );
@@ -96,9 +158,16 @@ function BookingCard({
 // کارت درخواست خرابی
 function FaultCard({
   fault,
+  onRequestCancel,
+  isCancelling,
 }: {
   fault: FaultRequest;
+  onRequestCancel: (fault: FaultRequest) => void;
+  isCancelling: boolean;
 }) {
+  const canCancel =
+    fault.status !== "cancelled" && fault.status !== "completed";
+
   return (
     <div className="fault-card">
       <div className="fault-info">
@@ -108,9 +177,148 @@ function FaultCard({
         </p>
       </div>
 
-      <span className="status-label">
-        {fault.status_display}
-      </span>
+      <div className="fault-card-actions">
+        <span className="status-label">
+          {fault.status_display}
+        </span>
+
+        {canCancel && (
+          <button
+            type="button"
+            className="item-cancel-button"
+            disabled={isCancelling}
+            onClick={() => onRequestCancel(fault)}
+          >
+            {isCancelling ? "در حال لغو..." : "لغو"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// مدال تأیید لغو درخواست خرابی
+function CancelFaultConfirmModal({
+  fault,
+  isSubmitting,
+  onConfirm,
+  onClose,
+}: {
+  fault: FaultRequest;
+  isSubmitting: boolean;
+  onConfirm: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div
+      className="confirm-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cancel-fault-modal-title"
+    >
+      <div className="confirm-modal-card">
+        <div className="confirm-modal-header">
+          <h3 id="cancel-fault-modal-title">
+            لغو درخواست خرابی
+          </h3>
+          <button
+            type="button"
+            className="profile-close-button"
+            onClick={onClose}
+            disabled={isSubmitting}
+            aria-label="بستن پنجره تأیید"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <p className="confirm-modal-text">
+          آیا مطمئن هستید که می‌خواهید درخواست «{fault.title}» را لغو کنید؟
+        </p>
+
+        <div className="confirm-modal-actions">
+          <button
+            type="button"
+            className="confirm-danger-button"
+            disabled={isSubmitting}
+            onClick={onConfirm}
+          >
+            {isSubmitting ? "در حال لغو..." : "بله، لغو شود"}
+          </button>
+
+          <button
+            type="button"
+            className="confirm-secondary-button"
+            disabled={isSubmitting}
+            onClick={onClose}
+          >
+            انصراف
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// مدال تأیید لغو رزرو
+function CancelBookingConfirmModal({
+  booking,
+  isSubmitting,
+  onConfirm,
+  onClose,
+}: {
+  booking: ServiceBooking;
+  isSubmitting: boolean;
+  onConfirm: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div
+      className="confirm-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cancel-booking-modal-title"
+    >
+      <div className="confirm-modal-card">
+        <div className="confirm-modal-header">
+          <h3 id="cancel-booking-modal-title">
+            لغو رزرو
+          </h3>
+          <button
+            type="button"
+            className="profile-close-button"
+            onClick={onClose}
+            disabled={isSubmitting}
+            aria-label="بستن پنجره تأیید"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <p className="confirm-modal-text">
+          آیا مطمئن هستید که می‌خواهید رزرو «{booking.service_title}» در بازه «{booking.time_slot}» را لغو کنید؟
+        </p>
+
+        <div className="confirm-modal-actions">
+          <button
+            type="button"
+            className="confirm-danger-button"
+            disabled={isSubmitting}
+            onClick={onConfirm}
+          >
+            {isSubmitting ? "در حال لغو..." : "بله، لغو شود"}
+          </button>
+
+          <button
+            type="button"
+            className="confirm-secondary-button"
+            disabled={isSubmitting}
+            onClick={onClose}
+          >
+            انصراف
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -411,7 +619,6 @@ function BottomNav({
   activeTab: DashboardTab;
   onChange: (tab: DashboardTab) => void;
 }) {
-  // در محیط RTL اولین آیتم در سمت راست قرار می‌گیرد.
   const items = [
     {
       id: "home" as const,
@@ -461,8 +668,6 @@ function BottomNav({
   );
 }
 
-
-
 // صفحه داشبورد دانشجو
 function StudentDashboard() {
   const [activeTab, setActiveTab] =
@@ -471,9 +676,30 @@ function StudentDashboard() {
   const [isProfileOpen, setIsProfileOpen] =
     useState(false);
 
+  const [faultRequests, setFaultRequests] =
+    useState<FaultRequest[]>(mockFaultRequests);
+
+  const [bookings, setBookings] =
+    useState<ServiceBooking[]>(mockBookings);
+
+  const [faultToCancel, setFaultToCancel] =
+    useState<FaultRequest | null>(null);
+
+  const [bookingToCancel, setBookingToCancel] =
+    useState<ServiceBooking | null>(null);
+
+  const [cancellingFaultId, setCancellingFaultId] =
+    useState<string | number | null>(null);
+
+  const [cancellingBookingId, setCancellingBookingId] =
+    useState<string | number | null>(null);
+
+  const [actionError, setActionError] = useState("");
+
   const navigate = useNavigate();
 
   const session = getAuthSession();
+  const organization = getDefaultOrganization();
   const user = session?.user;
 
   const profile = user?.profile;
@@ -482,6 +708,75 @@ function StudentDashboard() {
     profile && "student_number" in profile
       ? profile
       : null;
+
+  async function handleConfirmCancelFault() {
+    if (!faultToCancel || cancellingFaultId !== null) return;
+
+    const targetFault = faultToCancel;
+    setActionError("");
+    setCancellingFaultId(targetFault.id);
+
+    try {
+      await cancelMaintenanceRequestOnBackend(
+        targetFault,
+        organization?.organization_id
+      );
+
+      setFaultRequests((prev) =>
+        prev.map((item) =>
+          item.id === targetFault.id
+            ? {
+                ...item,
+                status: "cancelled",
+                status_display: "لغوشده",
+              }
+            : item
+        )
+      );
+
+      setFaultToCancel(null);
+    } catch (err) {
+      if (err instanceof TypeError) {
+        setActionError("ارتباط با سرور برقرار نشد. دوباره تلاش کنید.");
+      } else if (err instanceof Error) {
+        setActionError(err.message || "خطا در لغو درخواست خرابی رخ داد.");
+      } else {
+        setActionError("خطای غیرمنتظره‌ای هنگام لغو درخواست رخ داد.");
+      }
+      setFaultToCancel(null);
+    } finally {
+      setCancellingFaultId(null);
+    }
+  }
+
+  function handleConfirmCancelBooking() {
+    if (!bookingToCancel || cancellingBookingId !== null) return;
+
+    const targetBooking = bookingToCancel;
+    setActionError("");
+    setCancellingBookingId(targetBooking.id);
+
+    try {
+      setBookings((prev) =>
+        prev.map((item) =>
+          item.id === targetBooking.id
+            ? {
+                ...item,
+                status: "cancelled",
+                status_display: "لغوشده",
+              }
+            : item
+        )
+      );
+
+      setBookingToCancel(null);
+    } catch {
+      setActionError("خطا در لغو رزرو رخ داد. دوباره تلاش کنید.");
+      setBookingToCancel(null);
+    } finally {
+      setCancellingBookingId(null);
+    }
+  }
 
   return (
     <div className="dashboard-page" dir="rtl">
@@ -507,6 +802,20 @@ function StudentDashboard() {
       </header>
 
       <main className="dashboard-main">
+        {actionError && (
+          <div className="fault-alert-banner" role="alert">
+            <span>{actionError}</span>
+            <button
+              type="button"
+              className="fault-alert-close"
+              onClick={() => setActionError("")}
+              aria-label="بستن پیام خطا"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        )}
+
         {/* صفحه خانه */}
         {activeTab === "home" && (
           <>
@@ -537,36 +846,8 @@ function StudentDashboard() {
               </button>
             </section>
 
-            {/* [CHANGE] کنار هم قرار گرفتن رزروهای پیش‌رو و آخرین درخواست‌های خرابی */}
+            {/* کنار هم قرار گرفتن آخرین درخواست‌های خرابی و رزروهای پیش‌رو */}
             <div className="dashboard-two-col">
-              {/* رزروهای پیش‌رو */}
-              <section className="dashboard-section">
-                <div className="section-header">
-                  <h2>رزروهای پیش‌رو</h2>
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("bookings")}
-                  >
-                    مشاهده همه
-                    <ChevronLeft size={15} />
-                  </button>
-                </div>
-
-                <div className="section-list">
-                  {mockBookings.length > 0 ? (
-                    mockBookings.map((booking) => (
-                      <BookingCard
-                        key={booking.id}
-                        booking={booking}
-                      />
-                    ))
-                  ) : (
-                    <p>هنوز رزروی ثبت نکرده‌اید.</p>
-                  )}
-                </div>
-              </section>
-
               {/* آخرین درخواست‌های خرابی */}
               <section className="dashboard-section">
                 <div className="section-header">
@@ -582,15 +863,53 @@ function StudentDashboard() {
                 </div>
 
                 <div className="fault-list">
-                  {mockFaultRequests.length > 0 ? (
-                    mockFaultRequests.map((fault) => (
+                  {faultRequests.length > 0 ? (
+                    faultRequests.map((fault) => (
                       <FaultCard
                         key={fault.id}
                         fault={fault}
+                        onRequestCancel={(item) => {
+                          setActionError("");
+                          setFaultToCancel(item);
+                        }}
+                        isCancelling={cancellingFaultId === fault.id}
                       />
                     ))
                   ) : (
                     <p>هنوز درخواستی ثبت نکرده‌اید.</p>
+                  )}
+                </div>
+              </section>
+
+              {/* رزروهای پیش‌رو */}
+              <section className="dashboard-section">
+                <div className="section-header">
+                  <h2>رزروهای پیش‌رو</h2>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("bookings")}
+                  >
+                    مشاهده همه
+                    <ChevronLeft size={15} />
+                  </button>
+                </div>
+
+                <div className="section-list">
+                  {bookings.length > 0 ? (
+                    bookings.map((booking) => (
+                      <BookingCard
+                        key={booking.id}
+                        booking={booking}
+                        onRequestCancel={(item) => {
+                          setActionError("");
+                          setBookingToCancel(item);
+                        }}
+                        isCancelling={cancellingBookingId === booking.id}
+                      />
+                    ))
+                  ) : (
+                    <p>هنوز رزروی ثبت نکرده‌اید.</p>
                   )}
                 </div>
               </section>
@@ -612,7 +931,7 @@ function StudentDashboard() {
 
         {/* صفحه درخواست‌های خرابی */}
         {activeTab === "requests" && (
-          <section className="dashboard-section">
+          <>
             <button
               type="button"
               className="primary-form-button"
@@ -623,28 +942,35 @@ function StudentDashboard() {
               ثبت خرابی جدید
             </button>
 
-            <div className="section-header">
-              <h2>درخواست‌های خرابی من</h2>
-            </div>
+            <section className="dashboard-section">
+              <div className="section-header">
+                <h2>درخواست‌های خرابی من</h2>
+              </div>
 
-            <div className="fault-list">
-              {mockFaultRequests.length > 0 ? (
-                mockFaultRequests.map((fault) => (
-                  <FaultCard
-                    key={fault.id}
-                    fault={fault}
-                  />
-                ))
-              ) : (
-                <p>هنوز درخواستی ثبت نکرده‌اید.</p>
-              )}
-            </div>
-          </section>
+              <div className="fault-list">
+                {faultRequests.length > 0 ? (
+                  faultRequests.map((fault) => (
+                    <FaultCard
+                      key={fault.id}
+                      fault={fault}
+                      onRequestCancel={(item) => {
+                        setActionError("");
+                        setFaultToCancel(item);
+                      }}
+                      isCancelling={cancellingFaultId === fault.id}
+                    />
+                  ))
+                ) : (
+                  <p>هنوز درخواستی ثبت نکرده‌اید.</p>
+                )}
+              </div>
+            </section>
+          </>
         )}
 
         {/* صفحه رزروها */}
         {activeTab === "bookings" && (
-          <section className="dashboard-section">
+          <>
             <button
               type="button"
               className="primary-form-button"
@@ -655,23 +981,30 @@ function StudentDashboard() {
               ثبت رزرو جدید
             </button>
 
-            <div className="section-header">
-              <h2>رزروهای من</h2>
-            </div>
+            <section className="dashboard-section">
+              <div className="section-header">
+                <h2>رزروهای من</h2>
+              </div>
 
-            <div className="section-list">
-              {mockBookings.length > 0 ? (
-                mockBookings.map((booking) => (
-                  <BookingCard
-                    key={booking.id}
-                    booking={booking}
-                  />
-                ))
-              ) : (
-                <p>هنوز رزروی ثبت نکرده‌اید.</p>
-              )}
-            </div>
-          </section>
+              <div className="section-list">
+                {bookings.length > 0 ? (
+                  bookings.map((booking) => (
+                    <BookingCard
+                      key={booking.id}
+                      booking={booking}
+                      onRequestCancel={(item) => {
+                        setActionError("");
+                        setBookingToCancel(item);
+                      }}
+                      isCancelling={cancellingBookingId === booking.id}
+                    />
+                  ))
+                ) : (
+                  <p>هنوز رزروی ثبت نکرده‌اید.</p>
+                )}
+              </div>
+            </section>
+          </>
         )}
 
         {/* صفحه اطلاعیه‌ها: فهرست صفحه‌بندی‌شده */}
@@ -679,6 +1012,32 @@ function StudentDashboard() {
           <AnnouncementsList />
         )}
       </main>
+
+      {faultToCancel && (
+        <CancelFaultConfirmModal
+          fault={faultToCancel}
+          isSubmitting={cancellingFaultId === faultToCancel.id}
+          onConfirm={handleConfirmCancelFault}
+          onClose={() => {
+            if (cancellingFaultId === null) {
+              setFaultToCancel(null);
+            }
+          }}
+        />
+      )}
+
+      {bookingToCancel && (
+        <CancelBookingConfirmModal
+          booking={bookingToCancel}
+          isSubmitting={cancellingBookingId === bookingToCancel.id}
+          onConfirm={handleConfirmCancelBooking}
+          onClose={() => {
+            if (cancellingBookingId === null) {
+              setBookingToCancel(null);
+            }
+          }}
+        />
+      )}
 
       <BottomNav
         activeTab={activeTab}
