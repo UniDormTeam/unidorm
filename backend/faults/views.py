@@ -1,4 +1,4 @@
-"""ویوهای اعلام خرابی: ثبت، پیگیری، رسیدگی، ارجاع و امتیازدهی."""
+"""ویوهای اعلام خرابی: ثبت، پیگیری، رسیدگی، ارجاع وی."""
 
 from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
@@ -12,7 +12,7 @@ from rest_framework.views import APIView
 from accounts.models import User
 from organizations.models import Organization, OrganizationMembership
 
-from .models import MaintenanceRating, MaintenanceRequest
+from .models import  MaintenanceRequest # ,MaintenanceRating
 from .permissions import (
     CanViewOrganizationFaults,
     IsOrganizationMember,
@@ -28,7 +28,7 @@ from .serializers import (
     MaintenanceActionSerializer,
     MaintenanceNoteSerializer,
     MaintenanceRequestSerializer,
-    RatingCreateSerializer,
+    # RatingCreateSerializer,
     UpdateMaintenanceRequestSerializer,
 )
 
@@ -69,7 +69,8 @@ def request_queryset():
         "reporter",
         "reporter__student_profile",
         "assigned_to",
-    ).prefetch_related("updates", "rating")
+    ).prefetch_related("updates")
+# .prefetch_related("updates", "rating")
 
 
 def start_request_workflow(maintenance_request, author, note):
@@ -449,48 +450,48 @@ class MaintenanceCancelView(APIView):
         )
 
 
-class MaintenanceRateView(_RequestLookupMixin, APIView):
-    """
-    POST /api/organizations/{id}/maintenance-requests/{request_id}/rate/
+# class MaintenanceRateView(_RequestLookupMixin, APIView):
+#     """
+#     POST /api/organizations/{id}/maintenance-requests/{request_id}/rate/
 
-    فقط دانشجوی ثبت‌کننده و فقط برای درخواست انجام‌شده.
-    """
+#     فقط دانشجوی ثبت‌کننده و فقط برای درخواست انجام‌شده.
+#     """
 
-    permission_classes = [IsAuthenticated, IsRequestReporter]
+#     permission_classes = [IsAuthenticated, IsRequestReporter]
 
-    def post(self, request, organization_id, pk):
-        maintenance_request = self.get_request_object()
-        self.check_object_permissions(request, maintenance_request)
+#     def post(self, request, organization_id, pk):
+#         maintenance_request = self.get_request_object()
+#         self.check_object_permissions(request, maintenance_request)
 
-        if maintenance_request.status != MaintenanceRequest.Status.RESOLVED:
-            return Response(
-                {"detail": "فقط درخواست انجام‌شده قابل امتیازدهی است."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+#         if maintenance_request.status != MaintenanceRequest.Status.RESOLVED:
+#             return Response(
+#                 {"detail": "فقط درخواست انجام‌شده قابل امتیازدهی است."},
+#                 status=status.HTTP_400_BAD_REQUEST,
+#             )
 
-        if hasattr(maintenance_request, "rating"):
-            return Response(
-                {"detail": "برای این درخواست قبلاً امتیاز ثبت شده است."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+#         if hasattr(maintenance_request, "rating"):
+#             return Response(
+#                 {"detail": "برای این درخواست قبلاً امتیاز ثبت شده است."},
+#                 status=status.HTTP_400_BAD_REQUEST,
+#             )
 
-        serializer = RatingCreateSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
+#         serializer = RatingCreateSerializer(data=request.data)
+#         serializer.is_valid(raise_exception=True)
 
-        rating = MaintenanceRating.objects.create(
-            request=maintenance_request,
-            reviewer=request.user,
-            score=serializer.validated_data["score"],
-            comment=serializer.validated_data.get("comment", ""),
-        )
+#         rating = MaintenanceRating.objects.create(
+#             request=maintenance_request,
+#             reviewer=request.user,
+#             score=serializer.validated_data["score"],
+#             comment=serializer.validated_data.get("comment", ""),
+#         )
 
-        return Response(
-            {
-                "id": rating.pk,
-                "request_id": maintenance_request.pk,
-                "score": rating.score,
-                "comment": rating.comment,
-                "created_at": rating.created_at,
-            },
-            status=status.HTTP_201_CREATED,
-        )
+#         return Response(
+#             {
+#                 "id": rating.pk,
+#                 "request_id": maintenance_request.pk,
+#                 "score": rating.score,
+#                 "comment": rating.comment,
+#                 "created_at": rating.created_at,
+#             },
+#             status=status.HTTP_201_CREATED,
+#         )

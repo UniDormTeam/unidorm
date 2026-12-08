@@ -15,8 +15,11 @@ class OrganizationManagerSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = OrganizationManager
-        fields = ("id", "organization", "manager", "manager_name", "assigned_at")
-        read_only_fields = ("id", "organization", "manager_name", "assigned_at")
+        fields = ("id", "organization", "manager", "manager_name", "assigned_at" ,
+            "is_active",
+            "source",
+            "last_synced_at",)
+        read_only_fields = fields
 
     def get_manager_name(self, obj):
         return obj.manager.get_full_name() or obj.manager.username
@@ -44,7 +47,9 @@ class OrganizationSerializer(serializers.ModelSerializer):
         read_only_fields = ("id", "managers", "stats", "my_role", "created_at", "updated_at")
 
     def get_managers(self, obj):
-        assignments = obj.manager_assignments.select_related("manager")
+        assignments = obj.manager_assignments.filter(
+            is_active = True
+        ).select_related("manager")
         return OrganizationManagerSerializer(assignments, many=True).data
 
     def get_stats(self, obj):
@@ -81,7 +86,7 @@ class OrganizationSerializer(serializers.ModelSerializer):
         if user.is_superuser:
             return "admin"
 
-        if obj.manager_assignments.filter(manager=user).exists():
+        if obj.manager_assignments.filter(manager=user , is_active= True).exists():
             return "manager"
 
         membership = obj.memberships.filter(user=user, is_active=True).first()
@@ -89,27 +94,54 @@ class OrganizationSerializer(serializers.ModelSerializer):
 
 
 class AssignManagerSerializer(serializers.Serializer):
-    """تعیین مدیر برای سازمان؛ کاربر باید از قبل حساب مدیر داشته باشد."""
-
     manager = serializers.PrimaryKeyRelatedField(
-        queryset=get_user_model().objects.filter(role=User.Role.MANAGER)
+        queryset=get_user_model().objects.filter(
+            role=User.Role.MANAGER
+        )
     )
 
     def validate_manager(self, value):
         organization = self.context["organization"]
-        if OrganizationManager.objects.filter(
+
+        assignment = OrganizationManager.objects.filter(
             organization=organization,
             manager=value,
-        ).exists():
-            raise serializers.ValidationError("این کاربر از قبل مدیر این سازمان است.")
+            is_active=True,
+        ).first()
+
+        if assignment:
+            raise serializers.ValidationError(
+                "این کاربر از قبل مدیر فعال این سازمان است."
+            )
+
         return value
 
     def create(self, validated_data):
-        return OrganizationManager.objects.create(
-            organization=self.context["organization"],
-            manager=validated_data["manager"],
+        organization = self.context["organization"]
+        manager = validated_data["manager"]
+
+        assignment, created = OrganizationManager.objects.get_or_create(
+            organization=organization,
+            manager=manager,
+            defaults={
+                "is_active": True,
+                "source": OrganizationManager.Source.MANUAL,
+            },
         )
 
+        if not created:
+            assignment.is_active = True
+            assignment.source = OrganizationManager.Source.MANUAL
+            assignment.last_synced_at = None
+            assignment.save(
+                update_fields=[
+                    "is_active",
+                    "source",
+                    "last_synced_at",
+                ]
+            )
+
+        return assignment
 
 class AddMemberSerializer(serializers.Serializer):
     """
@@ -144,9 +176,10 @@ class AddMemberSerializer(serializers.Serializer):
         existing = User.objects.filter(username=username).first()
 
         if existing:
-            # نقش اصلی حساب باید با نقشی که در سازمان می‌گیرد هم‌خوان باشد
             allowed_roles = {
-                OrganizationMembership.Role.STUDENT: {User.Role.STUDENT},
+                OrganizationMembership.Role.STUDENT: {
+                    User.Role.STUDENT,
+                },
                 OrganizationMembership.Role.FACILITIES: {
                     User.Role.FACILITIES,
                     User.Role.STUDENT,
@@ -156,6 +189,7 @@ class AddMemberSerializer(serializers.Serializer):
                     User.Role.STUDENT,
                 },
             }
+
             if existing.role not in allowed_roles[role]:
                 raise serializers.ValidationError({
                     "username": (
@@ -165,13 +199,16 @@ class AddMemberSerializer(serializers.Serializer):
                     )
                 })
 
-        if OrganizationMembership.objects.filter(
-            organization=organization,
-            user__username=username,
-        ).exists():
-            raise serializers.ValidationError({
-                "username": "این کاربر از قبل عضو این سازمان است."
-            })
+            active_membership = OrganizationMembership.objects.filter(
+                organization=organization,
+                user=existing,
+                is_active=True,
+            ).exists()
+
+            if active_membership:
+                raise serializers.ValidationError({
+                    "username": "این کاربر از قبل عضو فعال این سازمان است."
+                })
 
         attrs["_existing_user"] = existing
         return attrs
@@ -231,16 +268,35 @@ class AddMemberSerializer(serializers.Serializer):
                 },
             )
 
-        membership = OrganizationMembership.objects.create(
-            organization=organization,
-            user=user,
-            role=role,
-            room_number=validated_data.get("room_number", ""),
-        )
+        membership, created = OrganizationMembership.objects.get_or_create(
+                organization=organization,
+                user=user,
+                defaults={
+                    "role": role,
+                    "room_number": validated_data.get("room_number", ""),
+                    "is_active": True,
+                    "source": OrganizationMembership.Source.MANUAL,
+                },
+            )
 
-        # برای اینکه ویو بتواند وضعیت ساخت حساب را در پاسخ برگرداند
+        if not created:
+            membership.role = role
+            membership.room_number = validated_data.get("room_number", "")
+            membership.is_active = True
+            membership.source = OrganizationMembership.Source.MANUAL
+            membership.last_synced_at = None
+
+            membership.save(update_fields=[
+                "role",
+                "room_number",
+                "is_active",
+                "source",
+                "last_synced_at",
+            ])
+
+            account_status = "REACTIVATED"
+
         membership.account_status = account_status
-
         return membership
 
 

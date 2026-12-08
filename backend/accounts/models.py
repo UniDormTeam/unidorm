@@ -8,6 +8,12 @@ from django.db import models
 # email
 # password
 
+
+class DataSource(models.TextChoices):
+    MANUAL = "manual", "دستی"
+    UNIVERSITY = "university", "دانشگاه"
+
+
 class User(AbstractUser):
     """
     کاربر سامانه.
@@ -68,6 +74,19 @@ class ManagerProfile(models.Model):
     national_code = models.CharField(max_length=10, unique=True)
     job_title = models.CharField(max_length=100)
 
+
+    source = models.CharField(
+        max_length=20,
+        choices=DataSource.choices,
+        default=DataSource.MANUAL,
+    )
+
+    last_synced_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+
     def clean(self):
         super().clean()
 
@@ -98,6 +117,20 @@ class StudentProfile(models.Model):
     dormitory_name = models.CharField(max_length=100, blank=True)
     building = models.CharField(max_length=50, blank=True)
     room_number = models.CharField(max_length=20, blank=True)
+
+
+    source = models.CharField(
+        max_length=20,
+        choices=DataSource.choices,
+        default=DataSource.MANUAL,
+    )
+
+    last_synced_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+
 
     def clean(self):
         super().clean()

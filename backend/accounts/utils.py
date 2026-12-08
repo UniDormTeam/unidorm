@@ -51,7 +51,9 @@ def build_organizations_payload(user):
     entries = []
     seen = set()
 
-    for assignment in user.organization_assignments.select_related(
+    for assignment in user.organization_assignments.filter(
+        is_active = True
+    ).select_related(
         "organization"
     ).order_by("organization__name"):
         organization = assignment.organization

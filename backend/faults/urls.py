@@ -3,7 +3,7 @@ from django.urls import path
 from .views import (
     MaintenanceActionView,
     MaintenanceCancelView,
-    MaintenanceRateView,
+    # MaintenanceRateView,
     MaintenanceRequestDetailView,
     MaintenanceRequestListCreateView,
     MaintenanceUpdateNoteView,
@@ -56,9 +56,9 @@ urlpatterns = [
         MaintenanceActionView.as_view(),
         name="organization-maintenance-request-updates",
     ),
-    path(
-        "organizations/<int:organization_id>/maintenance-requests/<int:pk>/rate/",
-        MaintenanceRateView.as_view(),
-        name="organization-maintenance-request-rate",
-    ),
+    # path(
+    #     "organizations/<int:organization_id>/maintenance-requests/<int:pk>/rate/",
+    #     MaintenanceRateView.as_view(),
+    #     name="organization-maintenance-request-rate",
+    # ),
 ]
