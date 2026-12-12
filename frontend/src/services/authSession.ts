@@ -32,6 +32,15 @@ export function getRefreshToken(): string | null {
 }
 
 export function updateAccessToken(access: string): void {
+  updateTokens(access);
+}
+
+/**
+ * به‌روزرسانی توکن‌های نشست.
+ * اگر بک‌اند refresh token را هم بچرخاند (ROTATE_REFRESH_TOKENS)، مقدار جدید
+ * هم ذخیره می‌شود تا تمدید بعدی شکست نخورد.
+ */
+export function updateTokens(access: string, refresh?: string): void {
   const session = getAuthSession();
 
   if (!session) return;
@@ -41,6 +50,7 @@ export function updateAccessToken(access: string): void {
     tokens: {
       ...session.tokens,
       access,
+      refresh: refresh?.trim() ? refresh : session.tokens.refresh,
     },
   });
 }

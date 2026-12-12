@@ -1,0 +1,320 @@
+/* پنل مسئول تأسیسات/اینترنت
+   پایه‌ی ظاهر از SupervisorDashboard.css می‌آید (sup-*)؛
+   این فایل فقط بخش‌های مخصوص این دو پنل را اضافه می‌کند. */
+
+.staff-page {
+  --staff-teal: #3d5673;
+}
+
+/* ---------- Header ---------- */
+
+.staff-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-right: 10px;
+}
+
+.staff-header-text strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.staff-header-text span {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.staff-profile-dorms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-bottom: 12px;
+}
+
+.staff-profile-dorms span {
+  padding: 4px 9px;
+  border-radius: 9px;
+  background: var(--navy-soft-bg);
+  color: var(--navy-deep);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* ---------- Hero ---------- */
+
+.staff-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.54);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: sup-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.staff-hero-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.staff-hero-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(115deg, var(--navy-deep), var(--navy));
+  box-shadow: 0 10px 22px rgba(40, 54, 69, 0.24);
+}
+
+.staff-hero h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.staff-hero p {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.staff-refresh {
+  flex-shrink: 0;
+}
+
+/* ---------- Stats ---------- */
+
+.staff-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.staff-stat-card {
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background:
+    radial-gradient(circle at 24% 32%, rgba(55, 80, 107, 0.34) 0%, rgba(55, 80, 107, 0) 58%),
+    radial-gradient(circle at 78% 70%, rgba(44, 62, 82, 0.32) 0%, rgba(44, 62, 82, 0) 62%),
+    #252525;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(25, 35, 46, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  animation: sup-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.staff-stat-card span {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.staff-stat-card strong {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+/* ---------- Filters ---------- */
+
+.staff-clear-filters {
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.staff-dorm-chips .sup-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.staff-chip-count {
+  font-style: normal;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: rgba(37, 37, 37, 0.08);
+  color: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.staff-dorm-chips .sup-chip.active .staff-chip-count {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- List ---------- */
+
+.staff-list-card {
+  margin-bottom: 8px;
+}
+
+.staff-list-note {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.staff-dorm-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: #3f3f3b;
+  line-height: 1.5;
+}
+
+.staff-dorm-cell svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.staff-action-stack {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sup-action-btn.irrelevant {
+  border-color: rgba(185, 28, 28, 0.18);
+  background: rgba(254, 242, 242, 0.9);
+  color: var(--danger);
+}
+
+.sup-action-btn.irrelevant:hover:not(:disabled) {
+  background: rgba(254, 226, 226, 0.95);
+}
+
+.staff-wait-note {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.staff-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0;
+  text-align: center;
+}
+
+.staff-empty p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.staff-manager-note {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(244, 243, 240, 0.8);
+  margin-bottom: 12px;
+}
+
+.staff-manager-note span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.staff-manager-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #4c4c47;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 760px) {
+  .staff-header-text {
+    max-width: 55vw;
+  }
+
+  .staff-hero {
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .staff-hero h1 {
+    font-size: 14px;
+  }
+
+  .staff-refresh {
+    width: 100%;
+  }
+
+  .staff-stat-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .staff-stat-card {
+    padding: 11px 14px;
+    border-radius: 16px;
+  }
+
+  .staff-stat-card strong {
+    font-size: 18px;
+  }
+
+  .staff-clear-filters {
+    min-height: 38px;
+  }
+
+  .staff-list-note {
+    display: none;
+  }
+
+  .staff-action-stack {
+    width: 100%;
+  }
+
+  .staff-action-stack .sup-action-btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .staff-wait-note {
+    text-align: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .staff-header-text strong {
+    font-size: 11.5px;
+  }
+
+  .staff-header-text span {
+    font-size: 10px;
+  }
+}

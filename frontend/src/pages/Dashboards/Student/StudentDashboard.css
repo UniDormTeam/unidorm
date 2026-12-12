@@ -272,6 +272,115 @@
   text-align: center;
 }
 
+/* My responsibilities (only for students with an assignment) */
+.responsibility-summary {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
+  padding: 18px 16px 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: dash-enter 0.88s cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+.responsibility-count {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  padding: 4px 9px;
+  border: 1px solid rgba(61, 86, 115, 0.26);
+  background: rgba(61, 86, 115, 0.11);
+  color: var(--navy-deep);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.responsibility-summary-text {
+  margin: -4px 4px 12px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.responsibility-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.responsibility-entry {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(239, 238, 235, 0.74));
+  box-shadow: inset 1px 1px 4px rgba(170, 168, 160, 0.18), 0 6px 18px rgba(35, 35, 35, 0.04);
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.responsibility-entry:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 1px 1px 4px rgba(170, 168, 160, 0.14), 0 12px 24px rgba(35, 35, 35, 0.08);
+}
+
+.responsibility-entry:active {
+  transform: scale(0.99);
+}
+
+.responsibility-entry-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(40, 54, 69, 0.22);
+}
+
+.responsibility-entry-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.responsibility-entry-text strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.responsibility-entry-text span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.responsibility-entry-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--navy-deep);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
 /* Desktop two-column layout for bookings & faults */
 .dashboard-two-col {
   position: relative;
@@ -655,7 +764,8 @@
   z-index: 30;
   width: min(360px, calc(100vw - 32px));
   padding: 20px;
-  background: rgba(255, 255, 255, 0.92);
+  /* پس‌زمینه کاملاً مات است تا متن زیر پنل پروفایل دیده نشود و چشم اذیت نشود. */
+  background: #fbfbfa;
   border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 24px;
   box-shadow: 0 24px 60px rgba(35, 35, 35, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -720,6 +830,37 @@
   grid-template-columns: 1fr 1fr;
   gap: 16px 12px;
   padding-top: 16px;
+}
+
+/* دکمه خروج داخل پنل پروفایل؛ هم‌ردیف با بقیه دکمه‌های ثانویه است. */
+.logout-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 16px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(185, 28, 28, 0.22);
+  background: rgba(220, 38, 38, 0.07);
+  color: #b91c1c;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.logout-button:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.12);
+  transform: translateY(-1px);
+}
+
+.logout-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .profile-details > div {
@@ -923,9 +1064,21 @@
     font-size: 13px;
   }
 
-  .dashboard-section {
+  .dashboard-section,
+  .responsibility-summary {
     padding: 14px 12px 12px;
     border-radius: 20px;
+  }
+
+  .responsibility-entry {
+    flex-wrap: wrap;
+  }
+
+  .responsibility-entry-link {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(37, 37, 37, 0.1);
   }
 
   .bottom-nav {
@@ -947,6 +1100,46 @@
     right: 0;
     top: 62px;
   }
+
+  /*
+   * راهنمای اطلاعیه در موبایل:
+   * دکمه‌های قبلی/بعدی از روی متن اطلاعیه برداشته و در یک ردیف کنار نقطه‌ها
+   * قرار می‌گیرند تا متن اطلاعیه همیشه خوانا باشد. ظاهر دسکتاپ تغییری نمی‌کند.
+   */
+  .announcement-card {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding: 14px 14px 12px;
+  }
+
+  .announcement-content {
+    flex: 1 0 100%;
+  }
+
+  .slider-button {
+    position: static;
+    transform: none;
+    height: 32px;
+    min-width: 52px;
+    font-size: 11px;
+    order: 1;
+  }
+
+  .slider-button:hover,
+  .slider-button:active {
+    transform: none;
+  }
+
+  .slider-dots {
+    position: static;
+    transform: none;
+    order: 2;
+    margin: 0 8px;
+  }
+
+  .slider-previous {
+    order: 3;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -967,7 +1160,8 @@
   .slider-button,
   .nav-item,
   .slider-dot,
-  .item-cancel-button {
+  .item-cancel-button,
+  .logout-button {
     transition: none !important;
   }
 }

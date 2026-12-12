@@ -35,8 +35,8 @@ export const mockBookings: ServiceBooking[] = [
     device_label: "ماشین لباس‌شویی شماره ۲",
     date_display: "امروز، ۲۲ آبان",
     time_slot: "۱۸:۰۰ تا ۱۹:۰۰",
-    status: "confirmed",
-    status_display: "تأییدشده",
+    status: "reserved",
+    status_display: "رزرو فعال",
   },
   {
     id: 2,
@@ -45,8 +45,8 @@ export const mockBookings: ServiceBooking[] = [
     device_label: "جاروبرقی شماره ۱",
     date_display: "فردا، ۲۳ آبان",
     time_slot: "۱۶:۰۰ تا ۱۶:۳۰",
-    status: "confirmed",
-    status_display: "تأییدشده",
+    status: "reserved",
+    status_display: "رزرو فعال",
   },
 ];
 

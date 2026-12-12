@@ -7,6 +7,7 @@ import {
   getDefaultOrganization,
 } from "../../../services/authSession";
 import { createMaintenanceRequest } from "../../../services/maintenanceService";
+import { getErrorMessage } from "../../../services/http";
 
 import type { FaultCategory } from "../../../types/maintenance";
 
@@ -87,10 +88,13 @@ function renderCategoryIcon(type: FaultType): ReactNode {
   }
 }
 
+// نگاشت گزینه‌های صفحه به دسته‌های بک‌اند:
+// خرابی خود دستگاه‌ها (یخچال، جاروبرقی، ماشین لباس‌شویی) جزو دسته «تعمیرات» است
+// و فقط خرابی ساختمان به «تأسیسات»، شبکه به «اینترنت» و بقیه به «متفرقه» می‌رود.
 const categoryOptions: FaultOption[] = [
-  { value: "refrigerator", label: "یخچال", icon: renderCategoryIcon("refrigerator"), backendCategory: "other" },
-  { value: "vacuum", label: "جاروبرقی", icon: renderCategoryIcon("vacuum"), backendCategory: "other" },
-  { value: "washing_machine", label: "ماشین لباس‌شویی", icon: renderCategoryIcon("washing_machine"), backendCategory: "other" },
+  { value: "refrigerator", label: "یخچال", icon: renderCategoryIcon("refrigerator"), backendCategory: "repairs" },
+  { value: "vacuum", label: "جاروبرقی", icon: renderCategoryIcon("vacuum"), backendCategory: "repairs" },
+  { value: "washing_machine", label: "ماشین لباس‌شویی", icon: renderCategoryIcon("washing_machine"), backendCategory: "repairs" },
   { value: "facilities", label:"تأسیسات(لوله‌کشی، برق، روشنایی، سقف و..)", icon: renderCategoryIcon("facilities"), backendCategory: "facilities" },
   { value: "internet", label: "اینترنت", icon: renderCategoryIcon("internet"), backendCategory: "internet" },
   { value: "other", label: "متفرقه", icon: renderCategoryIcon("other"), backendCategory: "other" },
@@ -238,13 +242,8 @@ function ReportFaultPage() {
 
       setIsSuccessful(true);
     } catch (err) {
-      if (err instanceof TypeError) {
-        setError("ارتباط با سرور برقرار نشد. دوباره تلاش کنید.");
-      } else if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("خطای غیرمنتظره‌ای رخ داد.");
-      }
+      // پیام خطای بک‌اند (اعتبارسنجی/دسترسی) یا پیام قطع ارتباط نمایش داده می‌شود.
+      setError(getErrorMessage(err));
     } finally {
       setIsLoading(false);
     }
@@ -525,9 +524,9 @@ function ReportFaultPage() {
                   <div className="category-guidance">
                     <strong>متفرقه:</strong>
                     <p>
-                      ادرخواست‌های متفرقه ابتدا توسط 
-                      سرپرست خوابگاه بررسی و به مسئول مربوطه ارجاع می‌شوند؛ 
-                      بنابراین ممکن است رسیدگی به آن‌ها بیشتر زمان ببرد.
+                      درخواست‌های متفرقه ابتدا توسط سرپرست خوابگاه بررسی و به
+                      مسئول مربوطه ارجاع می‌شوند؛ بنابراین ممکن است رسیدگی به
+                      آن‌ها بیشتر زمان ببرد.
                     </p>
                   </div>
                 )}

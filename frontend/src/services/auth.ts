@@ -1,60 +1,45 @@
 import type { LoginResponse } from "../types/user";
-import { API_BASE_URL } from "./api";
+import { apiFetch } from "./http";
 
-type LoginCredentials = {
+export type LoginCredentials = {
   username: string;
   password: string;
 };
 
-export async function login(credentials: LoginCredentials) {
-
-  
-  const response = await fetch(
-    `${API_BASE_URL}/api/auth/login/`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(credentials),
-    }
-  );
-
-  const contentType = response.headers.get("content-type");
-  const isJson = contentType?.includes("application/json");
-  
-  if (!response.ok) {
-    let message = "ورود ناموفق بود";
-
-    if (isJson) {
-      const errorData = await response.json();
-
-      message =
-        errorData.detail ||
-        errorData.username?.[0] ||
-        errorData.password?.[0] ||
-        message;
-    } else {
-      message = "پاسخ نامعتبر از سرور دریافت شد.";
-    }
-
-    throw new Error(message);
-  }
-
-  const data: LoginResponse = await response.json();
-  return data;
-  
-}
-export async function logout(refresh: string) {
-  const response = await fetch(`${API_BASE_URL}/api/auth/logout/`, {
+/**
+ * ورود به سامانه با نام کاربری و رمز عبور.
+ * پاسخ شامل توکن‌های JWT، اطلاعات کاربر، سازمان‌ها و دسترسی‌هاست.
+ * خطاهای اعتبارسنجی (مثل رمز اشتباه) با پیام فارسی از لایه‌ی http پرتاب می‌شوند.
+ */
+export async function login(
+  credentials: LoginCredentials
+): Promise<LoginResponse> {
+  const data = await apiFetch<LoginResponse>("/api/auth/login/", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ refresh }),
+    body: credentials,
+    auth: false,
   });
 
-  if (!response.ok) {
-    throw new Error("خروج از حساب در سرور انجام نشد.");
+  // بدون توکن یا اطلاعات کاربر، نشست معتبر نیست و نباید ذخیره شود.
+  if (!data?.tokens?.access || !data?.user) {
+    throw new Error("پاسخ سرور کامل نبود. لطفاً دوباره تلاش کنید.");
   }
+
+  return {
+    ...data,
+    organizations: data.organizations ?? [],
+    special_assignments: data.special_assignments ?? [],
+  };
+}
+
+/**
+ * خروج از حساب: refresh token در سرور بلک‌لیست می‌شود.
+ * اگر نشست محلی وجود نداشته باشد درخواست تمدید توکن اجرا نمی‌شود.
+ */
+export async function logout(refresh: string): Promise<void> {
+  await apiFetch("/api/auth/logout/", {
+    method: "POST",
+    body: { refresh },
+    retryOnUnauthorized: false,
+  });
 }
