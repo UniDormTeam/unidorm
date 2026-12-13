@@ -30,7 +30,7 @@ DEBUG = config("DEBUG", default=False, cast=bool)
 
 ALLOWED_HOSTS = config(
     "ALLOWED_HOSTS",
-    default="localhost,127.0.0.1",
+    default="localhost,127.0.0.1,10.11.50.27",
     cast=Csv(),
 )
 
@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "accounts",
     "organizations",
     "faults",
+    "bookings",
 ]
 
 MIDDLEWARE = [

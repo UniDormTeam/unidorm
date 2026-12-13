@@ -31,7 +31,7 @@ class Migration(migrations.Migration):
     dependencies = [
         ("faults", "0004_alter_maintenancerequest_status_and_more"),
         ("organizations", "0004_membership_role_room_active"),
-        ("accounts", "0003_alter_user_role"),
+        ("accounts", "0002_alter_user_role"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
