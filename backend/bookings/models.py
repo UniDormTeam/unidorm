@@ -7,6 +7,7 @@ from django.utils import timezone
 from organizations.models import Organization, OrganizationMembership
 
 
+
 class ResourceType(models.Model):
     """نوع منبع قابل رزرو در خوابگاه؛ مانند لباسشویی یا جاروبرقی."""
 
@@ -16,11 +17,11 @@ class ResourceType(models.Model):
 
     code = models.CharField(max_length=30, choices=Code.choices, unique=True)
     title = models.CharField(max_length=100)
+    description = models.TextField(blank=True)
     is_active = models.BooleanField(default=True)
 
     def __str__(self):
         return self.title
-
 
 class BookingPolicy(models.Model):
     """قوانین رزرو هر نوع وسیله در هر خوابگاه."""
@@ -95,9 +96,44 @@ class OrganizationDevice(models.Model):
         return f"{self.organization} - {self.name}{suffix}"
 
 
+class BookingPeriod(models.Model):
+    """بازه‌ای که مدیر خوابگاه می‌تواند برای یک نوع وسیله باز یا بسته کند."""
+
+    class Status(models.TextChoices):
+        OPEN = "open", "باز"
+        CLOSED = "closed", "بسته"
+        CANCELLED = "cancelled", "لغوشده"
+
+    organization = models.ForeignKey(
+        Organization, on_delete=models.CASCADE, related_name="booking_periods"
+    )
+    resource_type = models.ForeignKey(
+        ResourceType, on_delete=models.PROTECT, related_name="booking_periods"
+    )
+    start_date = models.DateField()
+    end_date = models.DateField()
+    status = models.CharField(
+        max_length=20, choices=Status.choices, default=Status.OPEN
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def clean(self):
+        super().clean()
+        if self.start_date and self.end_date and self.end_date < self.start_date:
+            raise ValidationError(
+                {"end_date": "تاریخ پایان دوره نمی‌تواند قبل از تاریخ شروع باشد."}
+            )
+
+    def __str__(self):
+        return f"{self.resource_type.title}: {self.start_date} - {self.end_date}"
+
+
 class BookingSlot(models.Model):
     """یک بازه زمانی قابل رزرو برای یک دستگاه در یک روز."""
 
+    booking_period = models.ForeignKey(
+        BookingPeriod, on_delete=models.CASCADE, related_name="slots"
+    )
     device = models.ForeignKey(
         OrganizationDevice, on_delete=models.CASCADE, related_name="slots"
     )
