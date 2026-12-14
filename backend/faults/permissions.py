@@ -9,7 +9,7 @@ from .models import MaintenanceRequest
 # توابع کمکی مجوز (در ویوها هم استفاده می‌شوند)
 # ---------------------------------------------------------------------------
 def is_org_manager(user, organization):
-    """آیا کاربر مدیر همین سازمان است (یا ادمین کل)؟"""
+    """آیا کاربر مدیر فعال همین سازمان است (یا ادمین کل)؟"""
     if not (user and user.is_authenticated):
         return False
 
@@ -19,6 +19,7 @@ def is_org_manager(user, organization):
     return OrganizationManager.objects.filter(
         organization=organization,
         manager=user,
+        is_active=True,
     ).exists()
 
 
@@ -49,15 +50,13 @@ def is_org_staff(user, organization):
 
 def can_handle_request(user, maintenance_request):
     """
-    چه کسی می‌تواند وضعیت درخواست را تغییر دهد؟
-
-    - مدیر همان سازمان: همه درخواست‌ها
-    - مسئول تأسیسات/اینترنت: درخواست ارجاع‌شده به خودش یا هم‌دسته با نقشش
+    مدیر همان سازمان: همه درخواست‌ها
+    مسئول تأسیسات/اینترنت: فقط درخواست‌های مرتبط با نقش خودش
     """
-    if is_org_manager(user, maintenance_request.organization):
-        return True
+    if not (user and user.is_authenticated):
+        return False
 
-    if maintenance_request.assigned_to_id == user.id:
+    if is_org_manager(user, maintenance_request.organization):
         return True
 
     membership = get_membership(user, maintenance_request.organization)
@@ -65,8 +64,8 @@ def can_handle_request(user, maintenance_request):
     if not membership:
         return False
 
-    # نقش مسئول با دسته درخواست باید هم‌خوان باشد
     return membership.role == maintenance_request.category
+
 
 
 def can_view_request(user, maintenance_request):
@@ -153,7 +152,7 @@ class IsRequestParticipant(BasePermission):
 
 
 class IsRequestReporter(BasePermission):
-    """لغو/امتیاز فقط برای دانشجوی ثبت‌کننده (یا ادمین کل)."""
+    """لغوظ فقط برای دانشجوی ثبت‌کننده (یا ادمین کل)."""
 
     def has_object_permission(self, request, view, obj):
         user = request.user

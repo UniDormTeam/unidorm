@@ -32,21 +32,19 @@ from .serializers import (
 
 
 def organizations_for_user(user):
-    """
-    سازمان‌هایی که کاربر به آن‌ها دسترسی دارد.
-
-    ادمین کل: همه سازمان‌ها
-    مدیر: سازمان‌هایی که به او تخصیص داده شده
-    دانشجو/مسئول: سازمان‌هایی که عضویت فعال دارند
-    """
     if user.is_superuser:
         return Organization.objects.all()
 
     if user.role == User.Role.MANAGER:
-        return Organization.objects.filter(manager_assignments__manager=user)
+        return Organization.objects.filter(
+            manager_assignments__manager=user,
+            manager_assignments__is_active=True,
+        )
 
-    return Organization.objects.filter(memberships__user=user, memberships__is_active=True)
-
+    return Organization.objects.filter(
+        memberships__user=user,
+        memberships__is_active=True,
+    )
 
 class OrganizationListCreateView(generics.ListCreateAPIView):
     """
@@ -225,9 +223,11 @@ class RemoveMemberView(APIView):
             pk=member_id,
             organization_id=organization_id,
         )
-        membership.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
 
+        membership.is_active = False
+        membership.save(update_fields=["is_active"])
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 class AssignManagerView(APIView):
     """
@@ -239,7 +239,9 @@ class AssignManagerView(APIView):
 
     def get(self, request, organization_id):
         organization = get_object_or_404(Organization, pk=organization_id)
-        assignments = organization.manager_assignments.select_related("manager")
+        assignments = organization.manager_assignments.filter(
+            is_active = True
+        ).select_related("manager")
         return Response(
             OrganizationManagerSerializer(assignments, many=True).data,
             status=status.HTTP_200_OK,
@@ -271,7 +273,8 @@ class RemoveManagerView(APIView):
             pk=manager_id,
             organization_id=organization_id,
         )
-        assignment.delete()
+        assignment.is_active = False
+        assignment.save(update_fields=["is_active"])
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -397,14 +400,36 @@ class ImportStudentsView(APIView):
             try:
                 with transaction.atomic():
                     user, created = create_imported_student(serializer.validated_data)
-                    OrganizationMembership.objects.get_or_create(
-                        organization=organization,
-                        user=user,
-                        defaults={
-                            "role": OrganizationMembership.Role.STUDENT,
-                            "room_number": serializer.validated_data.get("room_number", ""),
-                        },
+                    membership, created_membership = (
+                        OrganizationMembership.objects.get_or_create(
+                            organization=organization,
+                            user=user,
+                            defaults={
+                                "role": OrganizationMembership.Role.STUDENT,
+                                "room_number": serializer.validated_data.get(
+                                    "room_number", ""
+                                ),
+                                "is_active": True,
+                                "source": OrganizationMembership.Source.MANUAL,
+                            },
+                        )
                     )
+                    if not created_membership:
+                        membership.role = OrganizationMembership.Role.STUDENT
+                        membership.room_number = serializer.validated_data.get(
+                            "room_number", ""
+                        )
+                        membership.is_active = True
+                        membership.source = OrganizationMembership.Source.MANUAL
+                        membership.last_synced_at = None
+
+                        membership.save(update_fields=[
+                            "role",
+                            "room_number",
+                            "is_active",
+                            "source",
+                            "last_synced_at",
+                        ])
             except Exception as exc:
                 errors.append({"row": index, "errors": str(exc)})
                 continue

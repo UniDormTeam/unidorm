@@ -18,13 +18,6 @@ class IsManagerOrSystemAdmin(BasePermission):
 
 
 class IsOrgManagerOrAdmin(BasePermission):
-    """
-    مدیر همان سازمان (از URL) یا ادمین کل.
-
-    سازمان همیشه از URL خوانده می‌شود تا کاربر نتواند آیدی سازمان دیگری
-    را در بدنه درخواست جایگزین کند.
-    """
-
     def has_permission(self, request, view):
         user = request.user
 
@@ -34,8 +27,9 @@ class IsOrgManagerOrAdmin(BasePermission):
         if user.is_superuser:
             return True
 
-        organization_id = view.kwargs.get("organization_id") or view.kwargs.get(
-            "pk"
+        organization_id = (
+            view.kwargs.get("organization_id")
+            or view.kwargs.get("pk")
         )
 
         if organization_id is None:
@@ -44,12 +38,11 @@ class IsOrgManagerOrAdmin(BasePermission):
         return OrganizationManager.objects.filter(
             organization_id=organization_id,
             manager=user,
+            is_active=True,
         ).exists()
 
 
 class IsOrgMemberOrManager(BasePermission):
-    """هر عضو فعال سازمان یا مدیر همان سازمان (برای مشاهده اطلاعات)."""
-
     def has_permission(self, request, view):
         user = request.user
 
@@ -59,17 +52,21 @@ class IsOrgMemberOrManager(BasePermission):
         if user.is_superuser:
             return True
 
-        organization_id = view.kwargs.get("organization_id") or view.kwargs.get(
-            "pk"
+        organization_id = (
+            view.kwargs.get("organization_id")
+            or view.kwargs.get("pk")
         )
 
         if organization_id is None:
             return False
 
-        if OrganizationManager.objects.filter(
+        is_active_manager = OrganizationManager.objects.filter(
             organization_id=organization_id,
             manager=user,
-        ).exists():
+            is_active=True,
+        ).exists()
+
+        if is_active_manager:
             return True
 
         return OrganizationMembership.objects.filter(

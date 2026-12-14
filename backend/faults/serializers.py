@@ -8,7 +8,7 @@ from rest_framework import serializers
 from accounts.models import StudentProfile, User
 from organizations.models import Organization, OrganizationMembership
 
-from .models import MaintenanceRating, MaintenanceRequest, MaintenanceUpdate
+from .models import  MaintenanceRequest, MaintenanceUpdate # , MaintenanceRating
 
 # حداکثر حجم عکس خرابی (۵ مگابایت)
 MAX_IMAGE_SIZE = 5 * 1024 * 1024
@@ -17,16 +17,16 @@ MAX_IMAGE_SIZE = 5 * 1024 * 1024
 ALLOWED_IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".gif", ".webp")
 
 
-class MaintenanceRatingSerializer(serializers.ModelSerializer):
-    reviewer_name = serializers.SerializerMethodField()
+# class MaintenanceRatingSerializer(serializers.ModelSerializer):
+#     reviewer_name = serializers.SerializerMethodField()
 
-    class Meta:
-        model = MaintenanceRating
-        fields = ("id", "score", "comment", "reviewer_name", "created_at")
-        read_only_fields = fields
+#     class Meta:
+#         model = MaintenanceRating
+#         fields = ("id", "score", "comment", "reviewer_name", "created_at")
+#         read_only_fields = fields
 
-    def get_reviewer_name(self, obj):
-        return obj.reviewer.get_full_name() or obj.reviewer.username
+#     def get_reviewer_name(self, obj):
+#         return obj.reviewer.get_full_name() or obj.reviewer.username
 
 
 class MaintenanceUpdateSerializer(serializers.ModelSerializer):
@@ -66,9 +66,9 @@ class MaintenanceRequestSerializer(serializers.ModelSerializer):
     category_display = serializers.CharField(source="get_category_display", read_only=True)
     status_display = serializers.CharField(source="get_status_display", read_only=True)
     updates = MaintenanceUpdateSerializer(many=True, read_only=True)
-    rating = MaintenanceRatingSerializer(read_only=True)
-    has_rating = serializers.SerializerMethodField()
-    can_be_rated = serializers.SerializerMethodField()
+    # rating = MaintenanceRatingSerializer(read_only=True)
+    # has_rating = serializers.SerializerMethodField()
+    # can_be_rated = serializers.SerializerMethodField()
 
     class Meta:
         model = MaintenanceRequest
@@ -92,9 +92,9 @@ class MaintenanceRequestSerializer(serializers.ModelSerializer):
             "assigned_to_name",
             "manager_note",
             "updates",
-            "rating",
-            "has_rating",
-            "can_be_rated",
+            # "rating",
+            # "has_rating",
+            # "can_be_rated",
             "created_at",
             "updated_at",
             "resolved_at",
@@ -115,19 +115,19 @@ class MaintenanceRequestSerializer(serializers.ModelSerializer):
             return ""
         return obj.assigned_to.get_full_name() or obj.assigned_to.username
 
-    def get_has_rating(self, obj):
-        return hasattr(obj, "rating")
+    # def get_has_rating(self, obj):
+    #     return hasattr(obj, "rating")
 
-    def get_can_be_rated(self, obj):
-        """فقط ثبت‌کننده و فقط درخواست انجام‌شده بدون امتیاز."""
-        request = self.context.get("request")
-        if not request or not request.user.is_authenticated:
-            return False
-        return (
-            obj.reporter_id == request.user.id
-            and obj.status == MaintenanceRequest.Status.RESOLVED
-            and not hasattr(obj, "rating")
-        )
+    # def get_can_be_rated(self, obj):
+    #     """فقط ثبت‌کننده و فقط درخواست انجام‌شده بدون امتیاز."""
+    #     request = self.context.get("request")
+    #     if not request or not request.user.is_authenticated:
+    #         return False
+    #     return (
+    #         obj.reporter_id == request.user.id
+    #         and obj.status == MaintenanceRequest.Status.RESOLVED
+    #         and not hasattr(obj, "rating")
+    #     )
 
 
 class CreateMaintenanceRequestSerializer(serializers.ModelSerializer):
@@ -191,15 +191,18 @@ class CreateMaintenanceRequestSerializer(serializers.ModelSerializer):
         if not organization.is_active:
             raise serializers.ValidationError({"organization": "این سازمان غیرفعال است."})
 
-        is_member = OrganizationMembership.objects.filter(
+        membership = OrganizationMembership.objects.filter(
             organization=organization,
             user=user,
             is_active=True,
-        ).exists()
+        ).first()
 
-        if not (user.is_superuser or is_member):
+        if not user.is_superuser and (
+            not membership
+            or membership.role != OrganizationMembership.Role.STUDENT
+        ):
             raise serializers.ValidationError({
-                "organization": "شما عضو این سازمان نیستید."
+                "organization": "فقط دانشجوی فعال این سازمان می‌تواند درخواست ثبت کند."
             })
 
         room_number = attrs.get("room_number")
@@ -318,8 +321,8 @@ class MaintenanceNoteSerializer(serializers.Serializer):
     note = serializers.CharField(allow_blank=False)
 
 
-class RatingCreateSerializer(serializers.Serializer):
-    """ثبت امتیاز و نظر دانشجو."""
+# class RatingCreateSerializer(serializers.Serializer):
+#     """ثبت امتیاز و نظر دانشجو."""
 
-    score = serializers.IntegerField(min_value=1, max_value=5)
-    comment = serializers.CharField(required=False, allow_blank=True)
+#     score = serializers.IntegerField(min_value=1, max_value=5)
+#     comment = serializers.CharField(required=False, allow_blank=True)

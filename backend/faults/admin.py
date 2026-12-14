@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import MaintenanceRating, MaintenanceRequest, MaintenanceUpdate
+from .models import MaintenanceRequest, MaintenanceUpdate
 
 
 class MaintenanceUpdateInline(admin.TabularInline):
@@ -38,8 +38,8 @@ class MaintenanceRequestAdmin(admin.ModelAdmin):
     inlines = [MaintenanceUpdateInline]
 
 
-@admin.register(MaintenanceRating)
-class MaintenanceRatingAdmin(admin.ModelAdmin):
-    list_display = ("request", "reviewer", "score", "created_at")
-    list_filter = ("score",)
-    search_fields = ("request__title", "reviewer__username", "comment")
+# @admin.register(MaintenanceRating)
+# class MaintenanceRatingAdmin(admin.ModelAdmin):
+#     list_display = ("request", "reviewer", "score", "created_at")
+#     list_filter = ("score",)
+#     search_fields = ("request__title", "reviewer__username", "comment")
