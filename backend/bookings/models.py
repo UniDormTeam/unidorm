@@ -223,7 +223,6 @@ class DeviceStaffAssignment(models.Model):
     )
     membership = models.ForeignKey(
         OrganizationMembership, on_delete=models.CASCADE, related_name="booking_staff_assignments",
-        limit_choices_to={"role": OrganizationMembership.Role.FACILITIES},
     )
     location = models.CharField(
         max_length=100, blank=True,
@@ -244,8 +243,11 @@ class DeviceStaffAssignment(models.Model):
         if self.membership_id and self.organization_id:
             if self.membership.organization_id != self.organization_id:
                 raise ValidationError({"membership": "مسئول باید عضو همین خوابگاه باشد."})
-            if self.membership.role != OrganizationMembership.Role.FACILITIES:
-                raise ValidationError({"membership": "فقط مسئول تأسیسات می‌تواند مسئول رزرو باشد."})
+            if self.membership.role not in (
+                OrganizationMembership.Role.STUDENT,
+                OrganizationMembership.Role.FACILITIES,
+            ):
+                raise ValidationError({"membership": "این کاربر نمی‌تواند مسئول رزرو باشد."})
         if self.resource_type_id and self.resource_type.code == ResourceType.Code.VACUUM_CLEANER and not self.location.strip():
             raise ValidationError({"location": "برای مسئول جاروبرقی باید طبقه یا بلوک مشخص شود."})
 

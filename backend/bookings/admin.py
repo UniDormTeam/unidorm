@@ -1,12 +1,12 @@
 from django.contrib import admin
-
 from .models import (
-    BookingPolicy,
-    BookingSlot,
-    DeviceStaffAssignment,
-    OrganizationDevice,
-    Reservation,
     ResourceType,
+    BookingPolicy,
+    OrganizationDevice,
+    BookingPeriod,
+    BookingSlot,
+    Reservation,
+    DeviceStaffAssignment,
 )
 
 
@@ -48,3 +48,13 @@ class ReservationAdmin(admin.ModelAdmin):
 class DeviceStaffAssignmentAdmin(admin.ModelAdmin):
     list_display = ("organization", "resource_type", "membership", "location", "is_active")
     list_filter = ("organization", "resource_type", "is_active")
+
+
+
+# admin.site.register(ResourceType)
+# admin.site.register(BookingPolicy)
+# admin.site.register(OrganizationDevice)
+admin.site.register(BookingPeriod)
+# admin.site.register(BookingSlot)
+# admin.site.register(Reservation)
+# admin.site.register(DeviceStaffAssignment)
