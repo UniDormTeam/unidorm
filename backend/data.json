@@ -1,0 +1,1849 @@
+[
+{
+  "model": "admin.logentry",
+  "pk": 12,
+  "fields": {
+    "action_time": "2026-12-05T19:25:20.374Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "5",
+    "object_repr": "manager0",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 13,
+  "fields": {
+    "action_time": "2026-12-05T19:27:47.643Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "5",
+    "object_repr": "زهرا احمدی",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Email address\", \"Role\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 14,
+  "fields": {
+    "action_time": "2026-12-05T19:29:01.216Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "5",
+    "object_repr": "زهرا احمدی",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 15,
+  "fields": {
+    "action_time": "2026-12-05T19:29:34.143Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "6",
+    "object_repr": "student0",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 16,
+  "fields": {
+    "action_time": "2026-12-05T19:30:19.209Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "6",
+    "object_repr": "زلیخا یهچیزی",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 17,
+  "fields": {
+    "action_time": "2026-12-05T19:30:52.197Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "7",
+    "object_repr": "A0",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 18,
+  "fields": {
+    "action_time": "2026-12-05T19:31:09.869Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "7",
+    "object_repr": "تاسیسات تاسیساتی",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 19,
+  "fields": {
+    "action_time": "2026-12-05T19:31:49.122Z",
+    "user": 4,
+    "content_type": 10,
+    "object_id": "1",
+    "object_repr": "زلیخا یهچیزی - 111111",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 20,
+  "fields": {
+    "action_time": "2026-12-05T19:32:06.365Z",
+    "user": 4,
+    "content_type": 9,
+    "object_id": "1",
+    "object_repr": "زهرا احمدی - رئیس",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 21,
+  "fields": {
+    "action_time": "2026-12-05T19:33:01.477Z",
+    "user": 4,
+    "content_type": 11,
+    "object_id": "2",
+    "object_repr": "ریحانه",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"\\u0645\\u062f\\u06cc\\u0631 \\u0633\\u0627\\u0632\\u0645\\u0627\\u0646\", \"object\": \"\\u0631\\u06cc\\u062d\\u0627\\u0646\\u0647 - \\u0632\\u0647\\u0631\\u0627 \\u0627\\u062d\\u0645\\u062f\\u06cc\"}}, {\"added\": {\"name\": \"\\u0639\\u0636\\u0648\\u06cc\\u062a \\u0633\\u0627\\u0632\\u0645\\u0627\\u0646\", \"object\": \"\\u0631\\u06cc\\u062d\\u0627\\u0646\\u0647 - \\u0632\\u0644\\u06cc\\u062e\\u0627 \\u06cc\\u0647\\u0686\\u06cc\\u0632\\u06cc (\\u062f\\u0627\\u0646\\u0634\\u062c\\u0648)\"}}, {\"added\": {\"name\": \"\\u0639\\u0636\\u0648\\u06cc\\u062a \\u0633\\u0627\\u0632\\u0645\\u0627\\u0646\", \"object\": \"\\u0631\\u06cc\\u062d\\u0627\\u0646\\u0647 - \\u062a\\u0627\\u0633\\u06cc\\u0633\\u0627\\u062a \\u062a\\u0627\\u0633\\u06cc\\u0633\\u0627\\u062a\\u06cc (\\u0645\\u0633\\u0626\\u0648\\u0644 \\u062a\\u0623\\u0633\\u06cc\\u0633\\u0627\\u062a)\"}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 22,
+  "fields": {
+    "action_time": "2026-12-08T16:17:22.277Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "7",
+    "object_repr": "تاسیسات تاسیساتی",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 23,
+  "fields": {
+    "action_time": "2026-12-08T16:17:22.277Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "5",
+    "object_repr": "زهرا احمدی",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 24,
+  "fields": {
+    "action_time": "2026-12-08T16:17:22.277Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "6",
+    "object_repr": "زلیخا یهچیزی",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 25,
+  "fields": {
+    "action_time": "2026-12-08T16:18:18.935Z",
+    "user": 4,
+    "content_type": 11,
+    "object_id": "3",
+    "object_repr": "امینیان",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 26,
+  "fields": {
+    "action_time": "2026-12-08T16:19:25.777Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "8",
+    "object_repr": "boy0",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 27,
+  "fields": {
+    "action_time": "2026-12-08T16:20:35.981Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "8",
+    "object_repr": "boy0",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"password\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 28,
+  "fields": {
+    "action_time": "2026-12-08T16:21:14.756Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "8",
+    "object_repr": "پسر0 پسری0",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 29,
+  "fields": {
+    "action_time": "2026-12-08T16:21:40.095Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "9",
+    "object_repr": "BOY1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 30,
+  "fields": {
+    "action_time": "2026-12-08T16:22:02.802Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "9",
+    "object_repr": "پسر1 پسری1",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 31,
+  "fields": {
+    "action_time": "2026-12-08T16:22:27.424Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "10",
+    "object_repr": "GRIL0",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 32,
+  "fields": {
+    "action_time": "2026-12-08T16:22:54.033Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "10",
+    "object_repr": "دختر0 دختری0",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 33,
+  "fields": {
+    "action_time": "2026-12-08T16:23:15.576Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "11",
+    "object_repr": "GRIL1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 34,
+  "fields": {
+    "action_time": "2026-12-08T16:23:36.127Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "11",
+    "object_repr": "دختر1 دختری1",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 35,
+  "fields": {
+    "action_time": "2026-12-08T16:23:58.366Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "12",
+    "object_repr": "manager0",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 36,
+  "fields": {
+    "action_time": "2026-12-08T16:24:19.086Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "12",
+    "object_repr": "مدیر0 مدیری0",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 37,
+  "fields": {
+    "action_time": "2026-12-08T16:24:39.258Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "13",
+    "object_repr": "manager1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 38,
+  "fields": {
+    "action_time": "2026-12-08T16:25:04.379Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "13",
+    "object_repr": "مدیر1 مدیری1",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 39,
+  "fields": {
+    "action_time": "2026-12-08T16:25:27.571Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "14",
+    "object_repr": "T0",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 40,
+  "fields": {
+    "action_time": "2026-12-08T16:25:50.624Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "14",
+    "object_repr": "تاسیسات تاسیساتی",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 41,
+  "fields": {
+    "action_time": "2026-12-08T16:26:14.603Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "15",
+    "object_repr": "T1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 42,
+  "fields": {
+    "action_time": "2026-12-08T16:26:47.366Z",
+    "user": 4,
+    "content_type": 8,
+    "object_id": "15",
+    "object_repr": "اینترنت اینترنتی",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Role\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 43,
+  "fields": {
+    "action_time": "2026-12-08T16:27:27.702Z",
+    "user": 4,
+    "content_type": 10,
+    "object_id": "2",
+    "object_repr": "دختر0 دختری0 - 400000000",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 44,
+  "fields": {
+    "action_time": "2026-12-08T16:27:52.730Z",
+    "user": 4,
+    "content_type": 10,
+    "object_id": "3",
+    "object_repr": "دختر1 دختری1 - 41111111111",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 45,
+  "fields": {
+    "action_time": "2026-12-08T16:28:23.470Z",
+    "user": 4,
+    "content_type": 10,
+    "object_id": "4",
+    "object_repr": "پسر0 پسری0 - 42222222222",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 46,
+  "fields": {
+    "action_time": "2026-12-08T16:28:46.656Z",
+    "user": 4,
+    "content_type": 10,
+    "object_id": "5",
+    "object_repr": "پسر1 پسری1 - 43333333333",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 47,
+  "fields": {
+    "action_time": "2026-12-08T16:29:04.783Z",
+    "user": 4,
+    "content_type": 9,
+    "object_id": "2",
+    "object_repr": "مدیر0 مدیری0 - سرپرست",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 48,
+  "fields": {
+    "action_time": "2026-12-08T16:29:29.183Z",
+    "user": 4,
+    "content_type": 9,
+    "object_id": "3",
+    "object_repr": "مدیر1 مدیری1 - سرپرست_امینیان",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 49,
+  "fields": {
+    "action_time": "2026-12-08T16:29:34.425Z",
+    "user": 4,
+    "content_type": 9,
+    "object_id": "3",
+    "object_repr": "مدیر1 مدیری1 - سرپرست_امینیان",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 50,
+  "fields": {
+    "action_time": "2026-12-08T16:29:42.310Z",
+    "user": 4,
+    "content_type": 9,
+    "object_id": "2",
+    "object_repr": "مدیر0 مدیری0 - سرپرست_ریحانه",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Job title\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 51,
+  "fields": {
+    "action_time": "2026-12-08T16:30:08.991Z",
+    "user": 4,
+    "content_type": 13,
+    "object_id": "4",
+    "object_repr": "ریحانه - دختر0 دختری0 (دانشجو)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 52,
+  "fields": {
+    "action_time": "2026-12-08T16:30:25.136Z",
+    "user": 4,
+    "content_type": 13,
+    "object_id": "5",
+    "object_repr": "ریحانه - دختر1 دختری1 (دانشجو)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 53,
+  "fields": {
+    "action_time": "2026-12-08T16:30:44.939Z",
+    "user": 4,
+    "content_type": 13,
+    "object_id": "6",
+    "object_repr": "امینیان - پسر0 پسری0 (دانشجو)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 54,
+  "fields": {
+    "action_time": "2026-12-08T16:30:56.757Z",
+    "user": 4,
+    "content_type": 13,
+    "object_id": "7",
+    "object_repr": "امینیان - پسر1 پسری1 (دانشجو)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 55,
+  "fields": {
+    "action_time": "2026-12-08T16:31:22.668Z",
+    "user": 4,
+    "content_type": 13,
+    "object_id": "8",
+    "object_repr": "ریحانه - تاسیسات تاسیساتی (مسئول تأسیسات)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 56,
+  "fields": {
+    "action_time": "2026-12-08T16:31:47.043Z",
+    "user": 4,
+    "content_type": 13,
+    "object_id": "9",
+    "object_repr": "ریحانه - اینترنت اینترنتی (مسئول اینترنت)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 57,
+  "fields": {
+    "action_time": "2026-12-08T16:32:01.769Z",
+    "user": 4,
+    "content_type": 13,
+    "object_id": "10",
+    "object_repr": "امینیان - تاسیسات تاسیساتی (مسئول تأسیسات)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 58,
+  "fields": {
+    "action_time": "2026-12-08T16:32:12.570Z",
+    "user": 4,
+    "content_type": 13,
+    "object_id": "11",
+    "object_repr": "امینیان - اینترنت اینترنتی (مسئول اینترنت)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 59,
+  "fields": {
+    "action_time": "2026-12-08T16:32:22.462Z",
+    "user": 4,
+    "content_type": 12,
+    "object_id": "3",
+    "object_repr": "امینیان - مدیر1 مدیری1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 60,
+  "fields": {
+    "action_time": "2026-12-08T16:32:31.289Z",
+    "user": 4,
+    "content_type": 12,
+    "object_id": "4",
+    "object_repr": "ریحانه - مدیر0 مدیری0",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 1,
+  "fields": {
+    "name": "Can add log entry",
+    "content_type": 1,
+    "codename": "add_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 2,
+  "fields": {
+    "name": "Can change log entry",
+    "content_type": 1,
+    "codename": "change_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 3,
+  "fields": {
+    "name": "Can delete log entry",
+    "content_type": 1,
+    "codename": "delete_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 4,
+  "fields": {
+    "name": "Can view log entry",
+    "content_type": 1,
+    "codename": "view_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 5,
+  "fields": {
+    "name": "Can add permission",
+    "content_type": 2,
+    "codename": "add_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 6,
+  "fields": {
+    "name": "Can change permission",
+    "content_type": 2,
+    "codename": "change_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 7,
+  "fields": {
+    "name": "Can delete permission",
+    "content_type": 2,
+    "codename": "delete_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 8,
+  "fields": {
+    "name": "Can view permission",
+    "content_type": 2,
+    "codename": "view_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 9,
+  "fields": {
+    "name": "Can add group",
+    "content_type": 3,
+    "codename": "add_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 10,
+  "fields": {
+    "name": "Can change group",
+    "content_type": 3,
+    "codename": "change_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 11,
+  "fields": {
+    "name": "Can delete group",
+    "content_type": 3,
+    "codename": "delete_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 12,
+  "fields": {
+    "name": "Can view group",
+    "content_type": 3,
+    "codename": "view_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 13,
+  "fields": {
+    "name": "Can add content type",
+    "content_type": 4,
+    "codename": "add_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 14,
+  "fields": {
+    "name": "Can change content type",
+    "content_type": 4,
+    "codename": "change_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 15,
+  "fields": {
+    "name": "Can delete content type",
+    "content_type": 4,
+    "codename": "delete_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 16,
+  "fields": {
+    "name": "Can view content type",
+    "content_type": 4,
+    "codename": "view_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 17,
+  "fields": {
+    "name": "Can add session",
+    "content_type": 5,
+    "codename": "add_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 18,
+  "fields": {
+    "name": "Can change session",
+    "content_type": 5,
+    "codename": "change_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 19,
+  "fields": {
+    "name": "Can delete session",
+    "content_type": 5,
+    "codename": "delete_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 20,
+  "fields": {
+    "name": "Can view session",
+    "content_type": 5,
+    "codename": "view_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 21,
+  "fields": {
+    "name": "Can add Blacklisted Token",
+    "content_type": 6,
+    "codename": "add_blacklistedtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 22,
+  "fields": {
+    "name": "Can change Blacklisted Token",
+    "content_type": 6,
+    "codename": "change_blacklistedtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 23,
+  "fields": {
+    "name": "Can delete Blacklisted Token",
+    "content_type": 6,
+    "codename": "delete_blacklistedtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 24,
+  "fields": {
+    "name": "Can view Blacklisted Token",
+    "content_type": 6,
+    "codename": "view_blacklistedtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 25,
+  "fields": {
+    "name": "Can add Outstanding Token",
+    "content_type": 7,
+    "codename": "add_outstandingtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 26,
+  "fields": {
+    "name": "Can change Outstanding Token",
+    "content_type": 7,
+    "codename": "change_outstandingtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 27,
+  "fields": {
+    "name": "Can delete Outstanding Token",
+    "content_type": 7,
+    "codename": "delete_outstandingtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 28,
+  "fields": {
+    "name": "Can view Outstanding Token",
+    "content_type": 7,
+    "codename": "view_outstandingtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 29,
+  "fields": {
+    "name": "Can add user",
+    "content_type": 8,
+    "codename": "add_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 30,
+  "fields": {
+    "name": "Can change user",
+    "content_type": 8,
+    "codename": "change_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 31,
+  "fields": {
+    "name": "Can delete user",
+    "content_type": 8,
+    "codename": "delete_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 32,
+  "fields": {
+    "name": "Can view user",
+    "content_type": 8,
+    "codename": "view_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 33,
+  "fields": {
+    "name": "Can add پروفایل مدیر",
+    "content_type": 9,
+    "codename": "add_managerprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 34,
+  "fields": {
+    "name": "Can change پروفایل مدیر",
+    "content_type": 9,
+    "codename": "change_managerprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 35,
+  "fields": {
+    "name": "Can delete پروفایل مدیر",
+    "content_type": 9,
+    "codename": "delete_managerprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 36,
+  "fields": {
+    "name": "Can view پروفایل مدیر",
+    "content_type": 9,
+    "codename": "view_managerprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 37,
+  "fields": {
+    "name": "Can add پروفایل دانشجو",
+    "content_type": 10,
+    "codename": "add_studentprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 38,
+  "fields": {
+    "name": "Can change پروفایل دانشجو",
+    "content_type": 10,
+    "codename": "change_studentprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 39,
+  "fields": {
+    "name": "Can delete پروفایل دانشجو",
+    "content_type": 10,
+    "codename": "delete_studentprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 40,
+  "fields": {
+    "name": "Can view پروفایل دانشجو",
+    "content_type": 10,
+    "codename": "view_studentprofile"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 41,
+  "fields": {
+    "name": "Can add سازمان",
+    "content_type": 11,
+    "codename": "add_organization"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 42,
+  "fields": {
+    "name": "Can change سازمان",
+    "content_type": 11,
+    "codename": "change_organization"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 43,
+  "fields": {
+    "name": "Can delete سازمان",
+    "content_type": 11,
+    "codename": "delete_organization"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 44,
+  "fields": {
+    "name": "Can view سازمان",
+    "content_type": 11,
+    "codename": "view_organization"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 45,
+  "fields": {
+    "name": "Can add مدیر سازمان",
+    "content_type": 12,
+    "codename": "add_organizationmanager"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 46,
+  "fields": {
+    "name": "Can change مدیر سازمان",
+    "content_type": 12,
+    "codename": "change_organizationmanager"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 47,
+  "fields": {
+    "name": "Can delete مدیر سازمان",
+    "content_type": 12,
+    "codename": "delete_organizationmanager"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 48,
+  "fields": {
+    "name": "Can view مدیر سازمان",
+    "content_type": 12,
+    "codename": "view_organizationmanager"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 49,
+  "fields": {
+    "name": "Can add عضویت سازمان",
+    "content_type": 13,
+    "codename": "add_organizationmembership"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 50,
+  "fields": {
+    "name": "Can change عضویت سازمان",
+    "content_type": 13,
+    "codename": "change_organizationmembership"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 51,
+  "fields": {
+    "name": "Can delete عضویت سازمان",
+    "content_type": 13,
+    "codename": "delete_organizationmembership"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 52,
+  "fields": {
+    "name": "Can view عضویت سازمان",
+    "content_type": 13,
+    "codename": "view_organizationmembership"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 53,
+  "fields": {
+    "name": "Can add درخواست تعمیر",
+    "content_type": 14,
+    "codename": "add_maintenancerequest"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 54,
+  "fields": {
+    "name": "Can change درخواست تعمیر",
+    "content_type": 14,
+    "codename": "change_maintenancerequest"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 55,
+  "fields": {
+    "name": "Can delete درخواست تعمیر",
+    "content_type": 14,
+    "codename": "delete_maintenancerequest"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 56,
+  "fields": {
+    "name": "Can view درخواست تعمیر",
+    "content_type": 14,
+    "codename": "view_maintenancerequest"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 57,
+  "fields": {
+    "name": "Can add امتیاز درخواست",
+    "content_type": 15,
+    "codename": "add_maintenancerating"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 58,
+  "fields": {
+    "name": "Can change امتیاز درخواست",
+    "content_type": 15,
+    "codename": "change_maintenancerating"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 59,
+  "fields": {
+    "name": "Can delete امتیاز درخواست",
+    "content_type": 15,
+    "codename": "delete_maintenancerating"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 60,
+  "fields": {
+    "name": "Can view امتیاز درخواست",
+    "content_type": 15,
+    "codename": "view_maintenancerating"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 61,
+  "fields": {
+    "name": "Can add به‌روزرسانی درخواست",
+    "content_type": 16,
+    "codename": "add_maintenanceupdate"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 62,
+  "fields": {
+    "name": "Can change به‌روزرسانی درخواست",
+    "content_type": 16,
+    "codename": "change_maintenanceupdate"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 63,
+  "fields": {
+    "name": "Can delete به‌روزرسانی درخواست",
+    "content_type": 16,
+    "codename": "delete_maintenanceupdate"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 64,
+  "fields": {
+    "name": "Can view به‌روزرسانی درخواست",
+    "content_type": 16,
+    "codename": "view_maintenanceupdate"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 1,
+  "fields": {
+    "app_label": "admin",
+    "model": "logentry"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 2,
+  "fields": {
+    "app_label": "auth",
+    "model": "permission"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 3,
+  "fields": {
+    "app_label": "auth",
+    "model": "group"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 4,
+  "fields": {
+    "app_label": "contenttypes",
+    "model": "contenttype"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 5,
+  "fields": {
+    "app_label": "sessions",
+    "model": "session"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 6,
+  "fields": {
+    "app_label": "token_blacklist",
+    "model": "blacklistedtoken"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 7,
+  "fields": {
+    "app_label": "token_blacklist",
+    "model": "outstandingtoken"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 8,
+  "fields": {
+    "app_label": "accounts",
+    "model": "user"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 9,
+  "fields": {
+    "app_label": "accounts",
+    "model": "managerprofile"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 10,
+  "fields": {
+    "app_label": "accounts",
+    "model": "studentprofile"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 11,
+  "fields": {
+    "app_label": "organizations",
+    "model": "organization"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 12,
+  "fields": {
+    "app_label": "organizations",
+    "model": "organizationmanager"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 13,
+  "fields": {
+    "app_label": "organizations",
+    "model": "organizationmembership"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 14,
+  "fields": {
+    "app_label": "faults",
+    "model": "maintenancerequest"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 15,
+  "fields": {
+    "app_label": "faults",
+    "model": "maintenancerating"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 16,
+  "fields": {
+    "app_label": "faults",
+    "model": "maintenanceupdate"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "lx9h8b2lvme7vq5b88x1ayukiqt8dcoj",
+  "fields": {
+    "session_data": ".eJxVjDsOwyAQBe9CHSH-sCnT-wyIhXVwEmHJ2FWUu0dILpL2zcx7s5iOvcaj0xaXwq7MsMvvhik_qQ1QHqndV57Xtm8L8qHwk3Y-rYVet9P9O6ip11GD1RYyZoBgg1YZnZWgPAnrZjDFQxbGOJylSTJo0koo59FLwkJCSPb5AsL7NvA:1xaxvg:j3ZapQ816NTHPkiVkuRiuDyNbvMMvX-u5p5luaxqpNI",
+    "expire_date": "2026-12-22T16:20:36.001Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 1,
+  "fields": {
+    "user": null,
+    "jti": "3ad62a43fca549bf825384b96b5d302e",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODQ0NzAwOSwiaWF0IjoxNzk1ODU1MDA5LCJqdGkiOiIzYWQ2MmE0M2ZjYTU0OWJmODI1Mzg0Yjk2YjVkMzAyZSIsInVzZXJfaWQiOiIyIn0.bupc32hsA0tG90sfgAf-FxOtli0ak70vlyTLc7je_bo",
+    "created_at": "2026-11-28T08:36:49.296Z",
+    "expires_at": "2026-12-28T08:36:49Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 2,
+  "fields": {
+    "user": null,
+    "jti": "da6fd2b03a6c42f6bc4f4b2573d00dd2",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODYxOTk2OSwiaWF0IjoxNzk2MDI3OTY5LCJqdGkiOiJkYTZmZDJiMDNhNmM0MmY2YmM0ZjRiMjU3M2QwMGRkMiIsInVzZXJfaWQiOiIzIn0.e-6qsAaxT2dHnF9ruWY4_wZlm1qHt1o6jiz26_EkbKc",
+    "created_at": "2026-11-30T08:39:29.899Z",
+    "expires_at": "2026-12-30T08:39:29Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 3,
+  "fields": {
+    "user": null,
+    "jti": "5be9896b3152476a8a2d591ea3af22f7",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODYyMDM2NSwiaWF0IjoxNzk2MDI4MzY1LCJqdGkiOiI1YmU5ODk2YjMxNTI0NzZhOGEyZDU5MWVhM2FmMjJmNyIsInVzZXJfaWQiOiIyIn0.tlRdKdfqI5gUVAgGW6mZ0Jh83xOiWqZvbvCt-xqtPPE",
+    "created_at": "2026-11-30T08:46:05.042Z",
+    "expires_at": "2026-12-30T08:46:05Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 4,
+  "fields": {
+    "user": null,
+    "jti": "9f4e73036a29412f8f24001e4bab5ba4",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODYyMDQxMywiaWF0IjoxNzk2MDI4NDEzLCJqdGkiOiI5ZjRlNzMwMzZhMjk0MTJmOGYyNDAwMWU0YmFiNWJhNCIsInVzZXJfaWQiOiIzIn0.xgKjqDMofn9tVXV000kbNShhVVasloQY4uNTrS4r6zE",
+    "created_at": "2026-11-30T08:46:53.711Z",
+    "expires_at": "2026-12-30T08:46:53Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 5,
+  "fields": {
+    "user": null,
+    "jti": "166694bab8e348578e5f9fb5211b954c",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODYyMDQ0OSwiaWF0IjoxNzk2MDI4NDQ5LCJqdGkiOiIxNjY2OTRiYWI4ZTM0ODU3OGU1ZjlmYjUyMTFiOTU0YyIsInVzZXJfaWQiOiIyIn0.EkeEHFAys_myoc7Qm_3khdqWeBh_GrsMlrs4aZwtsKM",
+    "created_at": "2026-11-30T08:47:29.223Z",
+    "expires_at": "2026-12-30T08:47:29Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 6,
+  "fields": {
+    "user": null,
+    "jti": "76a4c7c2b3604dabbb2a72fcc237aefe",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODYyMDc1MSwiaWF0IjoxNzk2MDI4NzUxLCJqdGkiOiI3NmE0YzdjMmIzNjA0ZGFiYmIyYTcyZmNjMjM3YWVmZSIsInVzZXJfaWQiOiIzIn0.IebiBCAFiPgmQ5AhOOYhsxCF2LwGa5yvRQbgdmbi2Lg",
+    "created_at": "2026-11-30T08:52:31.097Z",
+    "expires_at": "2026-12-30T08:52:31Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 1,
+  "fields": {
+    "token": 2,
+    "blacklisted_at": "2026-11-30T08:45:29.673Z"
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$8fKAYNyRKF3CahAC7OXXIM$5atwgVJESboX06BGHLe4ySmoKihRm5Fr39R6Q1P/pqg=",
+    "last_login": "2026-12-05T19:24:15.490Z",
+    "is_superuser": true,
+    "username": "fafa",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-05T19:23:50.120Z",
+    "role": "",
+    "phone_number": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$tHmCo6Hn7wcYqxFiHlYq7N$GYY1hlX0OCHlV8OTAp/K55CEiSMukCxJPuTeDKh5Uk4=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "boy0",
+    "first_name": "پسر0",
+    "last_name": "پسری0",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-08T16:19:25Z",
+    "role": "student",
+    "phone_number": "091111111",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 9,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$PedLnMtsxRpfAVbo8rHDzF$sJSTU5emqr0PVMSufK4eCC12YlroS5VVoIDy3R3oAow=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "BOY1",
+    "first_name": "پسر1",
+    "last_name": "پسری1",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-08T16:21:39Z",
+    "role": "student",
+    "phone_number": "09156482",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 10,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$nZkOCZMEnKHF0tqhycHC5B$wnJzPZF9TtRRfdFBpLU9T9ODeL97oLHItOwBkjp9OEw=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "GRIL0",
+    "first_name": "دختر0",
+    "last_name": "دختری0",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-08T16:22:26Z",
+    "role": "student",
+    "phone_number": "09458762",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 11,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$pNJx3gKsM6VuhFztGb5IPt$xHuVHpj9Hpo0k6MxYPV/dXPylToxAHxmhOUXA8D6TBU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "GRIL1",
+    "first_name": "دختر1",
+    "last_name": "دختری1",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-08T16:23:15Z",
+    "role": "student",
+    "phone_number": "0914537",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 12,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$tvG53L07t6kmRIt4aiUqnu$TU8lhGjIzvOKTRp4KvhrLa2QwNkcQ3sYdwt5jgcbDKI=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "manager0",
+    "first_name": "مدیر0",
+    "last_name": "مدیری0",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-08T16:23:57Z",
+    "role": "manager",
+    "phone_number": "0945876",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 13,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$sRUhS5ql1IANZcFc5FVZnV$wVgAF9782Po5RfMKBGS3NZUXK9TY+RfMEyDCdXVoX9I=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "manager1",
+    "first_name": "مدیر1",
+    "last_name": "مدیری1",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-08T16:24:38Z",
+    "role": "manager",
+    "phone_number": "0988888",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 14,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$YCF4g9bdJUnvm61WKJ6NPd$ohdLmDAJBUmvXDaZggGaCFUMjqhTn5iJbbP99GdoXRE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "T0",
+    "first_name": "تاسیسات",
+    "last_name": "تاسیساتی",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-08T16:25:26Z",
+    "role": "facilities",
+    "phone_number": "0915847",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 15,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$fnYtC7vp2jdiRzjiQ8Pcxq$8ikhm+xXmfTOiOH1a4WMccuZrw10shJZO6TFMzTJwlA=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "T1",
+    "first_name": "اینترنت",
+    "last_name": "اینترنتی",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-08T16:26:13Z",
+    "role": "internet",
+    "phone_number": "0915478",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.managerprofile",
+  "pk": 2,
+  "fields": {
+    "user": 12,
+    "national_code": "456842",
+    "job_title": "سرپرست_ریحانه",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "accounts.managerprofile",
+  "pk": 3,
+  "fields": {
+    "user": 13,
+    "national_code": "345674",
+    "job_title": "سرپرست_امینیان",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 2,
+  "fields": {
+    "user": 10,
+    "student_number": "400000000",
+    "is_dorm_resident": true,
+    "dormitory_name": "ریحانه",
+    "building": "1",
+    "room_number": "102",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 3,
+  "fields": {
+    "user": 11,
+    "student_number": "41111111111",
+    "is_dorm_resident": true,
+    "dormitory_name": "ریحانه",
+    "building": "2",
+    "room_number": "102",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 4,
+  "fields": {
+    "user": 8,
+    "student_number": "42222222222",
+    "is_dorm_resident": true,
+    "dormitory_name": "امینیان",
+    "building": "1",
+    "room_number": "3",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 5,
+  "fields": {
+    "user": 9,
+    "student_number": "43333333333",
+    "is_dorm_resident": true,
+    "dormitory_name": "امینیان",
+    "building": "1",
+    "room_number": "107",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organization",
+  "pk": 2,
+  "fields": {
+    "name": "ریحانه",
+    "description": "دخترانه هست",
+    "location": "یه جایی",
+    "is_active": true,
+    "created_at": "2026-12-05T19:33:01.457Z",
+    "updated_at": "2026-12-05T19:33:01.457Z",
+    "last_synced_at": null,
+    "external_id": null,
+    "source": "manual"
+  }
+},
+{
+  "model": "organizations.organization",
+  "pk": 3,
+  "fields": {
+    "name": "امینیان",
+    "description": "خوابگاه پسرانه",
+    "location": "همین دور و بر",
+    "is_active": true,
+    "created_at": "2026-12-08T16:18:18.928Z",
+    "updated_at": "2026-12-08T16:18:18.928Z",
+    "last_synced_at": null,
+    "external_id": null,
+    "source": "manual"
+  }
+},
+{
+  "model": "organizations.organizationmanager",
+  "pk": 3,
+  "fields": {
+    "organization": 3,
+    "manager": 13,
+    "assigned_at": "2026-12-08T16:32:22.442Z",
+    "is_active": true,
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organizationmanager",
+  "pk": 4,
+  "fields": {
+    "organization": 2,
+    "manager": 12,
+    "assigned_at": "2026-12-08T16:32:31.287Z",
+    "is_active": true,
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organizationmembership",
+  "pk": 4,
+  "fields": {
+    "organization": 2,
+    "user": 10,
+    "role": "student",
+    "room_number": "102",
+    "is_active": true,
+    "joined_at": "2026-12-08T16:30:08.970Z",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organizationmembership",
+  "pk": 5,
+  "fields": {
+    "organization": 2,
+    "user": 11,
+    "role": "student",
+    "room_number": "103",
+    "is_active": true,
+    "joined_at": "2026-12-08T16:30:25.134Z",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organizationmembership",
+  "pk": 6,
+  "fields": {
+    "organization": 3,
+    "user": 8,
+    "role": "student",
+    "room_number": "102",
+    "is_active": true,
+    "joined_at": "2026-12-08T16:30:44.936Z",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organizationmembership",
+  "pk": 7,
+  "fields": {
+    "organization": 3,
+    "user": 9,
+    "role": "student",
+    "room_number": "105",
+    "is_active": true,
+    "joined_at": "2026-12-08T16:30:56.755Z",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organizationmembership",
+  "pk": 8,
+  "fields": {
+    "organization": 2,
+    "user": 14,
+    "role": "facilities",
+    "room_number": "",
+    "is_active": true,
+    "joined_at": "2026-12-08T16:31:22.665Z",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organizationmembership",
+  "pk": 9,
+  "fields": {
+    "organization": 2,
+    "user": 15,
+    "role": "internet",
+    "room_number": "",
+    "is_active": true,
+    "joined_at": "2026-12-08T16:31:47.041Z",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organizationmembership",
+  "pk": 10,
+  "fields": {
+    "organization": 3,
+    "user": 14,
+    "role": "facilities",
+    "room_number": "",
+    "is_active": true,
+    "joined_at": "2026-12-08T16:32:01.766Z",
+    "source": "manual",
+    "last_synced_at": null
+  }
+},
+{
+  "model": "organizations.organizationmembership",
+  "pk": 11,
+  "fields": {
+    "organization": 3,
+    "user": 15,
+    "role": "internet",
+    "room_number": "",
+    "is_active": true,
+    "joined_at": "2026-12-08T16:32:12.568Z",
+    "source": "manual",
+    "last_synced_at": null
+  }
+}
+]

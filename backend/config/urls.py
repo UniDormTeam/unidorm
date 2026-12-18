@@ -12,10 +12,8 @@ urlpatterns = [
     path("api/", include("organizations.urls")),
     # اعلام خرابی‌ها (مسیرهای شخصی و مسیرهای داخل سازمان)
     path("api/", include("faults.urls")),
-
     path("api/", include("bookings.urls")),
 ]
-
 
 if settings.DEBUG:
     urlpatterns += static(
