@@ -66,6 +66,7 @@ class MaintenanceRequestSerializer(serializers.ModelSerializer):
     category_display = serializers.CharField(source="get_category_display", read_only=True)
     status_display = serializers.CharField(source="get_status_display", read_only=True)
     updates = MaintenanceUpdateSerializer(many=True, read_only=True)
+    image = serializers.SerializerMethodField()
     # rating = MaintenanceRatingSerializer(read_only=True)
     # has_rating = serializers.SerializerMethodField()
     # can_be_rated = serializers.SerializerMethodField()
@@ -103,6 +104,17 @@ class MaintenanceRequestSerializer(serializers.ModelSerializer):
 
     def get_reporter_name(self, obj):
         return obj.reporter.get_full_name() or obj.reporter.username
+
+    def get_image(self, obj):
+        """آدرس کامل عکس تا لینک از دامنه‌ی فرانت هم باز شود."""
+        if not obj.image:
+            return None
+        request = self.context.get("request")
+        try:
+            url = obj.image.url
+        except ValueError:
+            return None
+        return request.build_absolute_uri(url) if request else url
 
     def get_student_number(self, obj):
         try:

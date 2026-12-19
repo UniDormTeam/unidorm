@@ -1,10 +1,11 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from django.utils import timezone
 from rest_framework import serializers
 
 from organizations.models import OrganizationMembership
 from .models import (
+    BookingPolicy,
     BookingSlot,
     DeviceStaffAssignment,
     OrganizationDevice,
@@ -171,15 +172,39 @@ class ReservationSerializer(serializers.ModelSerializer):
     start_datetime = serializers.SerializerMethodField()
     end_datetime = serializers.SerializerMethodField()
     status_display = serializers.CharField(source="get_status_display", read_only=True)
+    cancelled_by = serializers.SerializerMethodField()
+    can_cancel = serializers.SerializerMethodField()
 
     class Meta:
         model = Reservation
         fields = (
             "id", "status", "status_display", "created_at", "cancelled_at",
+            "cancelled_by", "can_cancel",
             "device_name", "location", "resource_type", "resource_type_title",
             "date", "start_time", "end_time", "start_datetime", "end_datetime",
             "student_name", "student_number",
         )
+
+    def get_cancelled_by(self, obj):
+        """چه کسی رزرو را لغو کرده است: student / staff / None."""
+        if not obj.cancelled_by_id:
+            return None
+        if obj.student_id and obj.cancelled_by_id == obj.student.user_id:
+            return "student"
+        return "staff"
+
+    def get_can_cancel(self, obj):
+        """لغو توسط مسئول فقط بعد از مهلت عدم مراجعه مجاز است."""
+        if obj.status != Reservation.Status.RESERVED:
+            return False
+        start = self._aware(obj.slot.date, obj.slot.start_time)
+        policy = BookingPolicy.objects.filter(
+            organization_id=obj.slot.device.organization_id,
+            resource_type_id=obj.slot.device.resource_type_id,
+            is_active=True,
+        ).first()
+        grace_minutes = policy.no_show_grace_minutes if policy else 10
+        return timezone.now() >= start + timedelta(minutes=grace_minutes)
 
     def get_student_name(self, obj):
         user = obj.student.user

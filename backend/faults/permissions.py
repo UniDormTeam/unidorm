@@ -64,7 +64,11 @@ def can_handle_request(user, maintenance_request):
     if not membership:
         return False
 
-    return membership.role == maintenance_request.category
+    # مسئول مستقیم (ارجاع‌شده) یا مسئول همان دسته
+    return (
+        membership.role == maintenance_request.category
+        or maintenance_request.assigned_to_id == user.id
+    )
 
 
 

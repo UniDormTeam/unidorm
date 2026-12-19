@@ -1,16 +1,20 @@
-
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 
 
 class Announcement(models.Model):
+    """اطلاعیه‌ی یک خوابگاه.
 
-    class Audience(models.TextChoices):
-        ALL = "all", "همه"
-        STUDENT = "student", "دانشجو"
-        FACILITIES = "facilities", "مسئول تأسیسات"
-        INTERNET = "internet", "مسئول اینترنت"
+    قرارداد با فرانت:
+    - `audience_type` یکی از ALL / TARGETED است.
+    - برای TARGETED، `target_location` (طبقه یا بلوک) الزامی است.
+    """
+
+    class AudienceType(models.TextChoices):
+        ALL = "ALL", "همه ساکنان"
+        TARGETED = "TARGETED", "هدفمند"
 
     title = models.CharField(max_length=200)
 
@@ -36,10 +40,17 @@ class Announcement(models.Model):
         related_name="announcements",
     )
 
-    audience = models.CharField(
-        max_length=20,
-        choices=Audience.choices,
-        default=Audience.ALL,
+    audience_type = models.CharField(
+        max_length=10,
+        choices=AudienceType.choices,
+        default=AudienceType.ALL,
+    )
+
+    target_location = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True,
+        help_text="برای اطلاعیه‌ی هدفمند: نام طبقه یا بلوک.",
     )
 
     publish_at = models.DateTimeField(default=timezone.now)
@@ -57,3 +68,15 @@ class Announcement(models.Model):
 
     def __str__(self):
         return self.title
+
+    def clean(self):
+        super().clean()
+
+        if self.audience_type == self.AudienceType.TARGETED:
+            if not (self.target_location or "").strip():
+                raise ValidationError(
+                    {"target_location": "برای اطلاعیه هدفمند، طبقه یا بلوک را وارد کنید."}
+                )
+            self.target_location = self.target_location.strip()
+        else:
+            self.target_location = ""

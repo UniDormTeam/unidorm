@@ -361,6 +361,27 @@ class StaffDailyReservationsView(APIView):
                 scope &= Q(location=assignment.location)
             device_scope |= scope
         devices = OrganizationDevice.objects.filter(device_scope)
+
+        # فیلترهای اختیاری فرانت: دستگاه مشخص و نوع دستگاه (۱ لباس‌شویی، ۲ جاروبرقی)
+        raw_device = request.query_params.get("device")
+        if raw_device:
+            try:
+                devices = devices.filter(pk=int(raw_device))
+            except (TypeError, ValueError):
+                raise ValidationError({"device": "شناسه دستگاه نامعتبر است."})
+
+        raw_resource_type = request.query_params.get("resource_type")
+        if raw_resource_type:
+            code = {
+                "1": ResourceType.Code.WASHING_MACHINE,
+                "2": ResourceType.Code.VACUUM_CLEANER,
+                "washing_machine": ResourceType.Code.WASHING_MACHINE,
+                "vacuum_cleaner": ResourceType.Code.VACUUM_CLEANER,
+            }.get(str(raw_resource_type).strip().lower())
+            if not code:
+                raise ValidationError({"resource_type": "نوع دستگاه نامعتبر است."})
+            devices = devices.filter(resource_type__code=code)
+
         reservations = Reservation.objects.filter(
             slot__device__in=devices, slot__date=target_date,
         ).select_related("student__user", "slot__device__resource_type")
@@ -370,16 +391,29 @@ class StaffDailyReservationsView(APIView):
 class StaffCancelReservationView(APIView):
     permission_classes = [IsAuthenticated]
 
-    def post(self, request, reservation_id):
-        reservation = get_object_or_404(Reservation, pk=reservation_id)
-        assignment_qs = DeviceStaffAssignment.objects.filter(
-            organization=reservation.slot.device.organization,
-            resource_type=reservation.slot.device.resource_type,
-            membership__user=request.user,
-            membership__is_active=True, is_active=True,
+    def post(self, request, reservation_id, organization_id=None):
+        reservation = get_object_or_404(
+            Reservation.objects.select_related(
+                "student__user",
+                "slot__device__resource_type",
+            ),
+            pk=reservation_id,
         )
-        if reservation.slot.device.location:
-            assignment_qs = assignment_qs.filter(location=reservation.slot.device.location)
+        device = reservation.slot.device
+        if organization_id is not None and device.organization_id != int(organization_id):
+            raise PermissionDenied("اجازه مدیریت این رزرو را ندارید.")
+
+        # مسئول لباس‌شویی برای کل خوابگاه است و location خالی دارد؛
+        # مسئول جاروبرقی فقط برای طبقه/بلوک خودش مجاز است.
+        assignment_qs = DeviceStaffAssignment.objects.filter(
+            organization=device.organization,
+            resource_type=device.resource_type,
+            membership__user=request.user,
+            membership__is_active=True,
+            is_active=True,
+        )
+        if device.resource_type.code == ResourceType.Code.VACUUM_CLEANER:
+            assignment_qs = assignment_qs.filter(location=device.location)
         if not assignment_qs.exists():
             raise PermissionDenied("اجازه مدیریت این رزرو را ندارید.")
         try:

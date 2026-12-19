@@ -142,6 +142,15 @@ class AdminCreateUserSerializer(serializers.Serializer):
                 raise serializers.ValidationError({
                     "detail": "برای مدیر، کد ملی و عنوان شغلی الزامی است."
                 })
+            national_code = attrs["national_code"]
+            if not (national_code.isascii() and national_code.isdigit() and len(national_code) == 10):
+                raise serializers.ValidationError({
+                    "national_code": "کد ملی باید ۱۰ رقم عددی باشد."
+                })
+            if ManagerProfile.objects.filter(national_code=national_code).exists():
+                raise serializers.ValidationError({
+                    "national_code": "این کد ملی قبلاً ثبت شده است."
+                })
 
         if role == User.Role.STUDENT:
             if not attrs.get("student_number"):

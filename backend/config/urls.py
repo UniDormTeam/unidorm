@@ -13,6 +13,8 @@ urlpatterns = [
     # اعلام خرابی‌ها (مسیرهای شخصی و مسیرهای داخل سازمان)
     path("api/", include("faults.urls")),
     path("api/", include("bookings.urls")),
+    # اطلاعیه‌های خوابگاه
+    path("api/", include("announcements.urls")),
 ]
 
 if settings.DEBUG:
